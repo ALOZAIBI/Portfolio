@@ -1,17 +1,33 @@
 ---
-// What: Site navigation bar: Home plus a link for every page from the backend.
-// How: Fetches GET /pages at build time and renders one <li> per page.
+// What: Site navigation: main bar (Home | Projects | CV | Contact) plus a smaller
+//       project sub-bar under it that lists every page from the backend.
+// How: Fetches GET /pages at build time to fill the sub-bar. Clicking the Projects
+//      button shows/hides the sub-bar (script below); it starts open on /pages/* routes.
 const response = await fetch("http://localhost:3000/pages");
 // Shape of GET /pages, see docs/JSONFormat.md
 type PageLink = { slug: string; title: string };
 const pages: PageLink[] = await response.json();
+
+// On a project page, start with the sub-bar open so you can see where you are.
+const onProjectPage = Astro.url.pathname.startsWith("/pages/");
 ---
 
 <nav>
-    <ul>
+    <ul class="main-nav">
+        <li><a href="/">Home</a></li>
         <li>
-            <a href="/">Home</a>
+            <!-- A button, not a link: clicking it doesn't navigate, it toggles the sub-bar -->
+            <button
+                id="projects-toggle"
+                aria-expanded={onProjectPage ? "true" : "false"}
+                aria-controls="project-nav"
+            >Projects</button>
         </li>
+        <li><a href="/cv">CV</a></li>
+        <li><a href="/contact">Contact</a></li>
+    </ul>
+
+    <ul id="project-nav" class="sub-nav" hidden={!onProjectPage}>
         {pages.map((page) => (
             <li>
                 <a href={`/pages/${page.slug}`}>{page.title}</a>
@@ -19,3 +35,15 @@ const pages: PageLink[] = await response.json();
         ))}
     </ul>
 </nav>
+
+<script>
+  // Runs in the visitor's browser: show/hide the project sub-bar.
+  const toggle = document.getElementById("projects-toggle")!;
+  const subNav = document.getElementById("project-nav")!;
+
+  toggle.addEventListener("click", () => {
+    subNav.hidden = !subNav.hidden;
+    // aria-expanded tells screen readers whether the menu is open; CSS also uses it.
+    toggle.setAttribute("aria-expanded", String(!subNav.hidden));
+  });
+</script>

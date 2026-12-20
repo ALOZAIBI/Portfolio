@@ -30,7 +30,8 @@ nav li + li {
   border-left: 1px solid var(--color-text);
 }
 
-nav a {
+nav a,
+nav button {
   display: block;           /* whole box is clickable/hoverable, not just the text */
   padding: 0.5rem 1.5rem;
   color: var(--color-text);
@@ -38,15 +39,48 @@ nav a {
   transition: background 0.15s, color 0.15s;
 }
 
-/* Hover: swap bg and text, i.e. the opposite theme's look */
-nav a:hover {
+/* Reset the browser's default button look so Projects matches the links */
+nav button {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Hover (and Projects while its sub-bar is open): swap bg and text, i.e. the opposite theme's look */
+nav a:hover,
+nav button:hover,
+#projects-toggle[aria-expanded="true"] {
   background: var(--color-text);
   color: var(--color-bg);
 }
 
-h1{
+/* Project sub-bar: smaller row tucked right under the main bar */
+.sub-nav {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+/* Needed because `display: flex` above would otherwise override the hidden attribute */
+.sub-nav[hidden] {
+  display: none;
+}
+
+h1 {
   text-align: center;
   font-size: 4rem;
+}
+
+/* Name in the header: a link to Home that looks like plain text until hovered */
+h1 a {
+  color: var(--color-text);
+  text-decoration: none;    /* remove the underline */
+  transition: color 0.15s;  /* fade the color change instead of jumping */
+}
+
+/* Hover: switch to the accent (link) color to show it's clickable */
+h1 a:hover {
+  color: var(--color-accent);
 }
 
 body {

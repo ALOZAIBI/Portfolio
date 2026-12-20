@@ -1,5 +1,7 @@
 ---
+// What: Site header: the owner's name, which links back to Home.
+// How: Gets userName as a prop from BaseLayout; styled in global.css (h1 a).
 const { userName } = Astro.props
 ---
 
-<h1>{userName}</h1>
+<h1><a href="/">{userName}</a></h1>
