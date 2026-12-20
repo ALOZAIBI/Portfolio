@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    // Node runs our .ts files itself, so tsc only checks types and never writes .js files.
+    "noEmit": true,
+
+    // Match how Node loads ES modules ("type": "module" in package.json).
+    "module": "nodenext",
+    "target": "esnext",
+
+    // Node's built-in TypeScript support just strips the types out. These settings stop us
+    // from writing TS it can't handle: imports must end in .ts, type-only imports use
+    // `import type`, and TS-only features with runtime code (like `enum`) are errors.
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
