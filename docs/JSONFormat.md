@@ -1,0 +1,55 @@
+The pageInformation JSON's that the backend would provide to the frontend will be of the following format.
+
+pageInformation:
+    slug: STRING 
+    title: STRING
+    content: Array of content items that are ordered so that each pageInformation can have a different layout
+
+content:
+    type: One of [text, image, video, link]
+
+    The other fields depend on type:
+
+    text:
+        text: STRING (Markdown)
+
+    image:
+        src: STRING
+        alt: STRING
+
+    video:
+        src: STRING
+        caption: STRING (optional)
+
+    link:
+        label: STRING
+        url: STRING
+
+Example:
+
+```json
+{
+  "slug": "weather-app",
+  "title": "Weather App",
+  "content": [
+    {
+      "type": "text",
+      "text": "## Overview\nA small app that shows the **weekly forecast** for any city."
+    },
+    {
+      "type": "image",
+      "src": "/media/weather-app/forecast.png",
+      "alt": "Screenshot of the weekly forecast view"
+    },
+    {
+      "type": "text",
+      "text": "## What I learned\n- Calling a public REST API\n- Handling loading and error states"
+    },
+    {
+      "type": "link",
+      "label": "GitHub",
+      "url": "https://github.com/your-username/weather-app"
+    }
+  ]
+}
+```

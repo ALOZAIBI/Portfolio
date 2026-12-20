@@ -1,0 +1,19 @@
+# Personal notes (not part of the project)
+/ForME/
+
+# Astro-specific rules live in frontend/.gitignore
+
+# Rules below apply to every folder (frontend and backend)
+# dependencies
+node_modules/
+
+# environment variables / secrets
+.env
+.env.*
+
+# logs
+*.log
+
+# OS / editor files
+.DS_Store
+.idea/
