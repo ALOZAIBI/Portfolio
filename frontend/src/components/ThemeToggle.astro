@@ -1,0 +1,29 @@
+---
+// What: A button that switches the site between dark (default) and light mode.
+// How: On click, a browser-side script toggles data-theme="light" on <html> (global.css
+//      swaps the color variables based on it) and saves the choice in localStorage.
+//      The saved choice is applied on page load by the inline script in BaseLayout.astro.
+---
+
+<button id="theme-toggle" aria-label="Toggle light mode"></button>
+
+<script>
+  // Runs in the visitor's browser, after the page has loaded.
+  const button = document.getElementById("theme-toggle")!;
+  const html = document.documentElement; // the <html> element
+
+  // Show the icon of the mode you'd switch TO.
+  function updateIcon() {
+    const isLight = html.dataset.theme === "light";
+    button.textContent = isLight ? "🌙" : "☀️";
+  }
+
+  button.addEventListener("click", () => {
+    const newTheme = html.dataset.theme === "light" ? "dark" : "light";
+    html.dataset.theme = newTheme;
+    localStorage.setItem("theme", newTheme);
+    updateIcon();
+  });
+
+  updateIcon();
+</script>

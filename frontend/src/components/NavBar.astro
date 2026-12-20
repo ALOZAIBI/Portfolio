@@ -1,0 +1,21 @@
+---
+// What: Site navigation bar: Home plus a link for every page from the backend.
+// How: Fetches GET /pages at build time and renders one <li> per page.
+const response = await fetch("http://localhost:3000/pages");
+// Shape of GET /pages, see docs/JSONFormat.md
+type PageLink = { slug: string; title: string };
+const pages: PageLink[] = await response.json();
+---
+
+<nav>
+    <ul>
+        <li>
+            <a href="/">Home</a>
+        </li>
+        {pages.map((page) => (
+            <li>
+                <a href={`/pages/${page.slug}`}>{page.title}</a>
+            </li>
+        ))}
+    </ul>
+</nav>

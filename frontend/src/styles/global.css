@@ -1,19 +1,78 @@
 /* Site-wide styles. All values are placeholders. */
 
 /* Reusable values, read with var(--name) */
+/* Dark theme (default) */
 :root {
-  --color-bg: #ffffff;
-  --color-text: #1a1a1a;
-  --color-accent: #2563eb;
+  --color-bg: #0b1d3a;
+  --color-text: #e6f0ff;
+  --color-accent: #8ab4f8;
   --font-body: system-ui, sans-serif;
+}
+
+/* Light theme: only overrides the colors, used when <html data-theme="light"> */
+:root[data-theme="light"] {
+  --color-bg: #f5f8ff;
+  --color-text: #0b1d3a;
+  --color-accent: #1d4ed8;
+}
+
+/* NavBar: one centered row, items split by thin vertical lines */
+nav ul {
+  display: flex;            /* put the <li>s side by side */
+  justify-content: center;  /* center the row */
+  list-style: none;         /* remove the bullets */
+  padding: 0;               /* remove the default list indent */
+  font-size: 1.5rem;
+}
+
+/* Vertical line between items: every item except the first gets a left border */
+nav li + li {
+  border-left: 1px solid var(--color-text);
+}
+
+nav a {
+  display: block;           /* whole box is clickable/hoverable, not just the text */
+  padding: 0.5rem 1.5rem;
+  color: var(--color-text);
+  text-decoration: none;    /* remove the underline */
+  transition: background 0.15s, color 0.15s;
+}
+
+/* Hover: swap bg and text, i.e. the opposite theme's look */
+nav a:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+h1{
+  text-align: center;
+  font-size: 4rem;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
+
+  /* Center the page horizontally: cap the width, split leftover space evenly */
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem; /* keeps text off the screen edges on phones */
 }
 
 a {
   color: var(--color-accent);
+}
+
+/* Theme switch button, pinned to the top-right corner of the window */
+#theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  border-radius: 0.5rem;
+  cursor: pointer;
 }

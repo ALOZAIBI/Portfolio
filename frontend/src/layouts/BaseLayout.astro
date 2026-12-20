@@ -1,0 +1,36 @@
+---
+// What: The shared page shell (head, header, nav, theme toggle) every page is wrapped in.
+// How: Pages pass userName as a prop; their own content is placed where <slot/> is.
+import BaseHeader from "../components/BaseHeader.astro";
+import NavBar from "../components/NavBar.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/global.css";
+const { userName } = Astro.props
+
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{userName}</title>
+		<!-- Apply the saved theme before the page is drawn, so there's no dark→light flash.
+		     is:inline = Astro leaves this script untouched, so it must be plain JS. -->
+		<script is:inline>
+			if (localStorage.getItem("theme") === "light") {
+				document.documentElement.dataset.theme = "light";
+			}
+		</script>
+	</head>
+	<body>
+        <ThemeToggle/>
+        <BaseHeader userName = {userName}/>
+        <NavBar/>
+        <article>
+            <slot/> <!-- Where the Actual content will be -->
+        </article>
+	</body>
+</html>
