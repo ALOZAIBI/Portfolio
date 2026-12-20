@@ -1,7 +1,11 @@
 {
   "slug": "weather-app",
-  "title": "Weather App",
+  "title": "Weather App (Placeholder)",
   "content": [
+    {
+      "type": "text",
+      "text": "> **PLACEHOLDER PROJECT**: example content, to be replaced with a real project."
+    },
     {
       "type": "text",
       "text": "## Overview\nA small app that shows the **weekly forecast** for any city."

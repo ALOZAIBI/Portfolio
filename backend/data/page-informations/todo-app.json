@@ -1,0 +1,28 @@
+{
+  "slug": "todo-app",
+  "title": "Todo App (Placeholder)",
+  "content": [
+    {
+      "type": "text",
+      "text": "> **PLACEHOLDER PROJECT**: example content, to be replaced with a real project."
+    },
+    {
+      "type": "text",
+      "text": "## Overview\nA simple **to-do list** where tasks can be added, completed and deleted."
+    },
+    {
+      "type": "image",
+      "src": "/media/todo-app/task-list.png",
+      "alt": "Screenshot of the task list"
+    },
+    {
+      "type": "text",
+      "text": "## What I learned\n- Managing state in the browser\n- Saving data with localStorage"
+    },
+    {
+      "type": "link",
+      "label": "GitHub",
+      "url": "https://github.com/your-username/todo-app"
+    }
+  ]
+}
