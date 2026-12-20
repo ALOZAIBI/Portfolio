@@ -1,5 +1,6 @@
 ## CLAUDE
 If any changes are to be done to CLAUDE.md keep it as short as possible
+
 ## Project
 
 A portfolio website to show my projects to be used to apply for jobs.
@@ -24,3 +25,6 @@ The style is in frontend/src/styles
 
 ## Git
 Commit directly to main it's fine.
+
+## Astro
+For astro stuff read src/AGENTS.md
