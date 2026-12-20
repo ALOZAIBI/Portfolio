@@ -1,11 +1,10 @@
 import express from "express";
+import { pagesRouter } from "./routes/pages.ts";
 
 const app = express();
 
-// Placeholder route to prove the server runs; replaced by the /pages routes in a later step.
-app.get("/", (req, res) => {
-  res.json({ ok: true });
-});
+// Every route in pagesRouter is served under /pages (its "/" becomes "/pages").
+app.use("/pages", pagesRouter);
 
 // The hosting platform sets PORT; locally we fall back to 3000.
 const port = Number(process.env.PORT ?? 3000);
