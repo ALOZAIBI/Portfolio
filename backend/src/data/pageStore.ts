@@ -1,3 +1,6 @@
+// What: Loads page data (pageInformation) for the routes.
+// How: Reads the display order from data/page_information_order.json and each page from
+// data/page-informations/<slug>.json. Only slugs listed in the order file are served.
 // The only file that knows page data lives in JSON files. If we move to a database later,
 // this file changes and the routes that call these functions stay the same.
 

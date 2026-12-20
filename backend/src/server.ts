@@ -1,3 +1,6 @@
+// What: Entry point that starts the backend web server.
+// How: Creates an Express app, mounts the page routes under /pages, and listens on PORT (default 3000).
+
 import express from "express";
 import { pagesRouter } from "./routes/pages.ts";
 

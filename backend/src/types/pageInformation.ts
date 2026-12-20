@@ -1,4 +1,5 @@
-// Types matching docs/JSONFormat.md. If the format changes, update both.
+// What: TypeScript types for pageInformation, the JSON the backend sends to the frontend.
+// How: Types only, with no runtime code. They match docs/JSONFormat.md. If the format changes, update both.
 
 export type TextItem = {
   type: "text";

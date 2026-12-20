@@ -1,4 +1,5 @@
-// HTTP layer for pages: read the request, call the page store, send the response.
+// What: Answers the HTTP requests GET /pages (list of pages) and GET /pages/:slug (one page).
+// How: Checks the request, asks the page store for the data, and sends it back as JSON.
 // No file or data logic lives here.
 
 import { Router } from "express";
