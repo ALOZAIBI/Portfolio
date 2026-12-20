@@ -1,5 +1,7 @@
 The pageInformation JSON's that the backend would provide to the frontend will be of the following format.
 
+The order of pageInformations given is in back/data/page_information_order.json
+
 pageInformation:
     slug: STRING 
     title: STRING
