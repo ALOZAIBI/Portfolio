@@ -33,7 +33,14 @@ nav li + li {
 nav a,
 nav button {
   display: block;           /* whole box is clickable/hoverable, not just the text */
-  padding: 0.5rem 1.5rem;
+  /* Highlight box is 0.25rem taller than the | at top and bottom: the extra padding
+     grows it, the equal negative margin cancels that for layout so the <li> (and its |)
+     keeps its height. Keep these three 0.25rem values equal. */
+  padding: 0.75rem 1.5rem;
+  margin: -0.25rem 0;
+  /* Fade over exactly that 0.25rem overflow, so the solid part of the highlight
+     ends right where the | ends. Sides stay flat to meet the separators. */
+  mask-image: linear-gradient(transparent, black 0.25rem, black calc(100% - 0.25rem), transparent);
   color: var(--color-text);
   text-decoration: none;    /* remove the underline */
   transition: background 0.15s, color 0.15s;
