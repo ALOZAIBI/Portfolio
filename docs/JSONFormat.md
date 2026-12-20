@@ -1,6 +1,11 @@
 The pageInformation JSON's that the backend would provide to the frontend will be of the following format.
 
-The order of pageInformations given is in back/data/page_information_order.json
+The order of pageInformations given is in backend/data/page_information_order.json
+
+Endpoints:
+
+    GET /pages         → [{ slug, title }, ...] in display order
+    GET /pages/:slug   → the full pageInformation, or 404 if it isn't listed in the order file or doesn't exist
 
 pageInformation:
     slug: STRING 
@@ -21,7 +26,6 @@ content:
 
     video:
         src: STRING
-        caption: STRING (optional)
 
     link:
         label: STRING
