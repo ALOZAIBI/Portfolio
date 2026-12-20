@@ -1,0 +1,36 @@
+// Types matching docs/JSONFormat.md. If the format changes, update both.
+
+export type TextItem = {
+  type: "text";
+  text: string; // Markdown
+};
+
+export type ImageItem = {
+  type: "image";
+  src: string;
+  alt: string;
+};
+
+export type VideoItem = {
+  type: "video";
+  src: string;
+};
+
+export type LinkItem = {
+  type: "link";
+  label: string;
+  url: string;
+};
+
+// A "discriminated union": the `type` field tells TypeScript which of the shapes
+// above an item is, so after checking `item.type === "image"` it knows `item.src` exists.
+export type ContentItem = TextItem | ImageItem | VideoItem | LinkItem;
+
+export type PageInformation = {
+  slug: string;
+  title: string;
+  content: ContentItem[];
+};
+
+// What GET /pages returns for each page: just enough to build a list of links.
+export type PageSummary = Pick<PageInformation, "slug" | "title">;
