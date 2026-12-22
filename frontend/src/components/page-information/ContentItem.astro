@@ -16,5 +16,5 @@ const { item } = Astro.props;
 {item.type === "text" && <div set:html={marked.parse(item.text)} />}
 {item.type === "image" && <img src={item.src} alt={item.alt} />}
 {item.type === "video" && <video src={item.src} controls />}
-{item.type === "link" && <p><a href={item.url}>{item.label}</a></p>}
+{item.type === "link" && <p><a class="button" href={item.url}>{item.label}</a></p>}
 {item.type === "cards" && <PageCardList category={item.category} />}

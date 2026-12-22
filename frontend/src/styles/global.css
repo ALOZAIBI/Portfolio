@@ -397,12 +397,8 @@ article video {
   display: block;
   box-sizing: border-box;   /* count the border as part of the width */
   width: 100%;
+  max-width: 48rem;         /* still readable, without filling the whole page */
   height: auto;             /* keep the proportions when the width shrinks */
-  border: 1px solid var(--color-text); /* the white page would blend into the light theme */
-  border-radius: 1rem;      /* rounded corners */
-}
-
-/* Center the download button below the preview */
-.cv-download {
-  text-align: center;
+  border: 1px solid var(--color-border); /* the white page would blend into the light theme */
+  border-radius: 0.75rem;   /* rounded corners */
 }
