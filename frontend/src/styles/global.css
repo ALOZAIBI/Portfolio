@@ -485,13 +485,7 @@ article > .page-context {
   gap: 0.75rem;
 }
 
-/* CV page: one centered column, narrower than the page but still readable */
-.cv {
-  max-width: 48rem;
-  margin: 0 auto;           /* split the leftover space evenly */
-}
-
-/* Title on the left, download button on the right, in line with the image's edges */
+/* CV page: title on the left, download button on the right */
 .cv-header {
   display: flex;
   justify-content: space-between;
