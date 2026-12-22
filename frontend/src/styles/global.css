@@ -224,8 +224,12 @@ footer a:hover {
   display: none;
 }
 
-/* Home page: the intro at the top */
+/* Home page: the intro at the top, text on the left and photo on the right */
 .intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
   padding: 4rem 0 2rem;
 }
 
@@ -246,6 +250,34 @@ footer a:hover {
   margin: 0 0 2rem;
   color: var(--color-muted);
   font-size: 1.125rem;
+}
+
+/* Round photo, or the person icon standing in for it */
+.intro-photo {
+  box-sizing: border-box;   /* count the border as part of the size */
+  width: 16rem;
+  height: 16rem;
+  flex-shrink: 0;           /* the text must not squeeze it */
+  overflow: hidden;         /* cut the icon to the circle */
+  object-fit: cover;        /* crop a non-square photo instead of distorting it */
+  background: var(--color-surface);
+  color: var(--color-muted); /* the icon's color */
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+/* Narrow screens: smaller photo, above the text */
+@media (max-width: 50rem) {
+  .intro {
+    flex-direction: column-reverse; /* the photo comes last in the HTML, so reverse */
+    align-items: flex-start;
+    padding-top: 2.5rem;
+  }
+
+  .intro-photo {
+    width: 8rem;
+    height: 8rem;
+  }
 }
 
 /* Text: long lines are hard to read, so stop at about 70 characters */
