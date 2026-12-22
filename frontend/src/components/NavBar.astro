@@ -1,12 +1,11 @@
 ---
-// What: Site navigation: Home | Projects | CV | Contact, with the current section highlighted.
+// What: Site navigation: Home | Projects | CV, with the current section highlighted.
 // How: Compares each link to the page's URL at build time and marks the match with
 //      aria-current, which global.css styles and screen readers announce.
 const links = [
     { href: "/", label: "Home" },
     { href: "/projects", label: "Projects" },
-    { href: "/cv", label: "CV" },
-    { href: "/contact", label: "Contact" },
+    { href: "/cv", label: "CV" }
 ];
 
 // First part of the URL, so /projects/weather-app also counts as /projects. Home gives "/".
