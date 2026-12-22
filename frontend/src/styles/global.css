@@ -5,8 +5,9 @@
 :root {
   --color-bg: #0b1d3a;
   --color-surface: #16305a; /* background of boxes that sit on the page, e.g. cards */
+  --color-footer: #071228; /* darker than the page */
   --color-text: #e6f0ff;
-  --color-accent: #8ab4f8;
+  --color-accent: #f5b971;
   --font-body: system-ui, sans-serif;
 }
 
@@ -14,8 +15,9 @@
 :root[data-theme="light"] {
   --color-bg: #f5f8ff;
   --color-surface: #e3ebfb;
+  --color-footer: #d3dff5;
   --color-text: #0b1d3a;
-  --color-accent: #1d4ed8;
+  --color-accent: #9a4d00;
 }
 
 /* NavBar: one centered row, items split by thin vertical lines */
@@ -97,14 +99,71 @@ body {
   color: var(--color-text);
   font-family: var(--font-body);
 
-  /* Center the page horizontally: cap the width, split leftover space evenly */
-  max-width: 64rem;
+  /* Stack .page and the footer in a column at least as tall as the window */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Everything above the footer */
+.page {
+  flex-grow: 1;             /* take the leftover height, which pushes the footer down */
+
+  /* Center horizontally: cap the width, split leftover space evenly */
+  box-sizing: border-box;   /* count the padding as part of the width */
+  width: 100%;
+  max-width: 66rem;         /* 64rem of content + the 1rem padding on each side */
   margin: 0 auto;
-  padding: 0 1rem; /* keeps text off the screen edges on phones */
+  padding: 0 1rem;          /* keeps text off the screen edges on phones */
 }
 
 a {
   color: var(--color-accent);
+}
+
+/* Footer: full-width darker band with one centered row of contact links */
+footer {
+  display: flex;
+  flex-wrap: wrap;          /* go to a second row on narrow screens */
+  justify-content: center;
+  align-items: center;      /* line the icons up with the email text */
+  gap: 0.5rem 2rem;         /* between rows, between links */
+  margin-top: 3rem;
+  padding: 1.5rem 1rem;
+  background: var(--color-footer);
+}
+
+/* Footer links look like normal text, underlined on hover to show they're clickable */
+footer a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Icon links: the svg is a stencil (mask) over the background color, so the icon can
+   follow the theme. An <img> would always be black. */
+.icon-link {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--color-text);
+  mask-size: contain;
+  transition: background 0.15s;
+}
+
+.icon-link:hover {
+  background: var(--color-accent); /* no text to underline, so change the color instead */
+}
+
+.icon-github {
+  mask-image: url("/icons/github.svg");
+}
+
+.icon-linkedin {
+  mask-image: url("/icons/linkedin.svg");
 }
 
 /* Theme switch button, pinned to the top-right corner of the window */

@@ -1,0 +1,16 @@
+---
+// What: Site footer: email, GitHub and LinkedIn links.
+// How: The values are set below, the same on every page; styled in global.css (footer).
+//      Icons are Bootstrap Icons (MIT), in public/icons.
+
+const email = "ozaibiii@gmail.com";
+const githubUrl = "https://github.com/ALOZAIBI";
+const linkedinUrl = "https://www.linkedin.com/in/ibrahim-al-ozaibi/";
+---
+
+<footer>
+	<a href={`mailto:${email}`}>{email}</a>
+	<!-- aria-label: the name screen readers announce, since an icon has no text -->
+	<a href={githubUrl} class="icon-link icon-github" aria-label="GitHub" title="GitHub"></a>
+	<a href={linkedinUrl} class="icon-link icon-linkedin" aria-label="LinkedIn" title="LinkedIn"></a>
+</footer>

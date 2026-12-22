@@ -1,12 +1,14 @@
 ---
-// What: The shared page shell (head, header, nav, theme toggle) every page is wrapped in.
-// How: Pages pass userName as a prop; their own content is placed where <slot/> is.
+// What: The shared page shell (head, header, nav, footer, theme toggle) every page is wrapped in.
+// How: Pages put their own content where <slot/> is. userName is set here because both the
+//      tab title and BaseHeader need it.
+import BaseFooter from "../components/BaseFooter.astro";
 import BaseHeader from "../components/BaseHeader.astro";
 import NavBar from "../components/NavBar.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import "../styles/global.css";
-const { userName } = Astro.props
 
+const userName = "Ibrahim AL OZAIBI";
 ---
 
 <html lang="en">
@@ -27,10 +29,14 @@ const { userName } = Astro.props
 	</head>
 	<body>
         <ThemeToggle/>
-        <BaseHeader userName = {userName}/>
-        <NavBar/>
-        <article>
-            <slot/> <!-- Where the Actual content will be -->
-        </article>
+        <!-- Everything above the footer: grows to push the footer to the bottom on short pages -->
+        <div class="page">
+            <BaseHeader userName = {userName}/>
+            <NavBar/>
+            <article>
+                <slot/> <!-- Where the Actual content will be -->
+            </article>
+        </div>
+        <BaseFooter/>
 	</body>
 </html>
