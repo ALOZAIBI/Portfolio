@@ -1,6 +1,7 @@
 {
   "slug": "todo-app",
   "title": "Todo App (Placeholder)",
+  "summary": "A simple to-do list that runs in the browser",
   "content": [
     {
       "type": "text",

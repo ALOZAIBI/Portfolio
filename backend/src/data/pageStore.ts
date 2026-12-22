@@ -35,7 +35,7 @@ export async function getPage(slug: string): Promise<PageInformation | null> {
 }
 
 /**
- * Slug and title of every page in a category, in display order, or null if the
+ * Slug, title and summary of every page in a category, in display order, or null if the
  * category doesn't exist. Listed pages with no file are skipped.
  */
 export async function listPageSummaries(category: string): Promise<PageSummary[] | null> {
@@ -49,7 +49,7 @@ export async function listPageSummaries(category: string): Promise<PageSummary[]
 
   return pages
     .filter((page) => page !== null)
-    .map((page) => ({ slug: page.slug, title: page.title }));
+    .map((page) => ({ slug: page.slug, title: page.title, summary: page.summary }));
 }
 
 // Not exported: callers go through getPage, which checks the categories first.

@@ -4,7 +4,7 @@
 // How: Fetches GET /pages?category=projects at build time to fill the sub-bar. Clicking the Projects
 //      button shows/hides the sub-bar (script below); it starts open on /pages/* routes.
 const response = await fetch("http://localhost:3000/pages?category=projects");
-// Shape of the response, see docs/JSONFormat.md
+// The response fields used here, see docs/JSONFormat.md
 type PageLink = { slug: string; title: string };
 const pages: PageLink[] = await response.json();
 

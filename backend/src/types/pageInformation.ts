@@ -30,8 +30,9 @@ export type ContentItem = TextItem | ImageItem | VideoItem | LinkItem;
 export type PageInformation = {
   slug: string;
   title: string;
+  summary: string; // One short sentence, plain text
   content: ContentItem[];
 };
 
-// What GET /pages?category=... returns for each page: just enough to build a list of links.
-export type PageSummary = Pick<PageInformation, "slug" | "title">;
+// What GET /pages?category=... returns for each page: enough to build links or cards.
+export type PageSummary = Pick<PageInformation, "slug" | "title" | "summary">;
