@@ -1,23 +1,48 @@
-/* Site-wide styles. All values are placeholders. */
+/* Site-wide styles. */
 
 /* Reusable values, read with var(--name) */
 /* Dark theme (default) */
 :root {
   --color-bg: #0b1d3a;
-  --color-surface: #16305a; /* background of boxes that sit on the page, e.g. cards */
+  --color-surface: #122849; /* background of boxes that sit on the page, e.g. cards */
   --color-footer: #071228; /* darker than the page */
   --color-text: #e6f0ff;
+  --color-muted: #a3b5d1;   /* secondary text, e.g. card summaries */
+  --color-border: #294369;  /* thin lines that shouldn't draw attention */
   --color-accent: #f5b971;
-  --font-body: system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif; /* the next one is used if the first is missing */
 }
 
 /* Light theme: only overrides the colors, used when <html data-theme="light"> */
 :root[data-theme="light"] {
   --color-bg: #f5f8ff;
-  --color-surface: #e3ebfb;
+  --color-surface: #ffffff;
   --color-footer: #d3dff5;
   --color-text: #0b1d3a;
+  --color-muted: #4a5d7e;
+  --color-border: #c9d6ee;
   --color-accent: #9a4d00;
+}
+
+/* Headings: each level is clearly smaller than the one above */
+h1, h2, h3 {
+  line-height: 1.2;         /* large text needs less space between lines */
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 2.5rem 0 0.75rem; /* more space above than below, so it belongs to what follows */
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+/* Keyboard focus: a clear outline when moving through links with Tab */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* NavBar: one centered row, items split by thin vertical lines */
@@ -91,6 +116,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
+  line-height: 1.65;
 
   /* Stack .page and the footer in a column at least as tall as the window */
   display: flex;
@@ -170,6 +196,20 @@ footer a:hover {
   border: 1px solid var(--color-text);
   border-radius: 0.5rem;
   cursor: pointer;
+}
+
+/* Text: long lines are hard to read, so stop at about 70 characters */
+article p,
+article li {
+  max-width: 70ch;
+}
+
+/* Quote: muted text with an amber line on the left */
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-accent);
+  color: var(--color-muted);
 }
 
 /* Page content: keep large images/videos inside the page width */
