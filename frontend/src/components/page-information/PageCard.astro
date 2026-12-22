@@ -1,8 +1,9 @@
 ---
-// What: One page shown as a card (thumbnail, title, summary, tags) linking to its webpage.
+// What: One page shown as a card (thumbnail, context, title, summary, tags) linking to its webpage.
 // How: Only displays the props it receives; PageCardList does the fetching.
 //      Without a thumbnail, the title's first letter takes its place, so all cards look alike.
 import type { PageSummary } from "../../../../backend/src/types/pageInformation";
+import TagList from "./TagList.astro";
 
 type Props = { page: PageSummary; category: string };
 const { page, category } = Astro.props;
@@ -13,12 +14,9 @@ const { page, category } = Astro.props;
         ? <img class="page-card-thumbnail" src={page.thumbnail.src} alt={page.thumbnail.alt} />
         : <div class="page-card-thumbnail page-card-letter" aria-hidden="true">{page.title[0]}</div>}
     <div class="page-card-text">
+        {page.context && <p class="page-context">{page.context}</p>}
         <h3>{page.title}</h3>
         <p>{page.summary}</p>
-        {page.tags && (
-            <ul class="tags">
-                {page.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-        )}
+        <TagList tags={page.tags} />
     </div>
 </a>

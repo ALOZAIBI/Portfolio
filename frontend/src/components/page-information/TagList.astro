@@ -1,0 +1,12 @@
+---
+// What: A page's tags as a row of small labels. Shows nothing if the page has none.
+// How: Used by PageCard and PageContent, so tags look the same in both; styled in global.css (.tags).
+type Props = { tags?: string[] };
+const { tags } = Astro.props;
+---
+
+{tags && (
+    <ul class="tags">
+        {tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+)}

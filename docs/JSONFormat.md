@@ -11,7 +11,7 @@ To add a category (no backend code changes):
 
 Endpoints:
 
-    GET /pages?category=projects   → [{ slug, title, summary, thumbnail?, tags? }, ...] in display order, 400 if category is missing, 404 if it doesn't exist
+    GET /pages?category=projects   → [{ slug, title, summary, thumbnail?, context?, tags? }, ...] in display order, 400 if category is missing, 404 if it doesn't exist
     GET /pages/:slug               → the full pageInformation, or 404 if it doesn't exist
 
 pageInformation:
@@ -20,7 +20,8 @@ pageInformation:
     content: Array of content items that are ordered so that each pageInformation can have a different layout
     summary: STRING
     thumbnail: (optional) { src: STRING, alt: STRING }, the picture on the page's card. Without it the card shows the first letter of the title
-    tags: (optional) Array of STRING, short labels on the page's card, e.g. the technologies used
+    context: (optional) STRING, who or what the project was for, e.g. Airbus, University, Personal. Shown above the title
+    tags: (optional) Array of STRING, short labels on the page and its card, e.g. the technologies used
 
 
 content:
@@ -56,6 +57,7 @@ Example:
     "src": "/media/weather-app/thumbnail.png",
     "alt": "Weekly forecast view"
   },
+  "context": "Personal",
   "tags": ["TypeScript", "REST API"],
   "content": [
     {

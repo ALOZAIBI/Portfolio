@@ -1,13 +1,16 @@
 ---
-// What: One page shown in full: its title, then all of its content in order.
+// What: One page shown in full: its context, title and tags, then all of its content in order.
 // How: Renders one ContentItem per entry of page.content.
 import type { PageInformation } from "../../../../backend/src/types/pageInformation";
 import ContentItem from "./ContentItem.astro";
+import TagList from "./TagList.astro";
 
 type Props = { page: PageInformation };
 const { page } = Astro.props;
 
 ---
 
+{page.context && <p class="page-context">{page.context}</p>}
 <h1>{page.title}</h1>
+<TagList tags={page.tags} />
 {page.content.map((item) => <ContentItem item={item} />)}

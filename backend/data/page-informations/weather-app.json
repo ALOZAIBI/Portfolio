@@ -2,6 +2,7 @@
   "slug": "weather-app",
   "title": "Weather App (Placeholder)",
   "summary": "A personal project of a weather app",
+  "context": "Forgot my umbrella once",
   "tags": ["TypeScript", "REST API"],
   "content": [
     {
