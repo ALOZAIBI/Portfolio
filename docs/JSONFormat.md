@@ -1,12 +1,18 @@
 The pageInformation JSON's that the backend would provide to the frontend will be of the following format.
 
 Pages are grouped into categories in backend/data/page_categories.json: each key is a category, its value is the slugs in display order.
-To add a category, add a key to that file (no backend code changes). A page can be in several categories; a page in none is hidden.
+A page can be in several categories; a page in none isn't in any list, but can still be fetched by its slug (e.g. home).
+
+To add a category (no backend code changes):
+
+    1. Add a key to backend/data/page_categories.json
+    2. If each of its pages should have a webpage at /<category>/<slug>, add its name to the categories array in frontend/src/pages/[category]/[slug].astro. Skip this for a category only shown as cards.
+    3. Rebuild the frontend with the backend running
 
 Endpoints:
 
     GET /pages?category=projects   → [{ slug, title, summary }, ...] in display order, 400 if category is missing, 404 if it doesn't exist
-    GET /pages/:slug               → the full pageInformation, or 404 if it isn't listed in any category or doesn't exist
+    GET /pages/:slug               → the full pageInformation, or 404 if it doesn't exist
 
 pageInformation:
     slug: STRING 
@@ -16,7 +22,7 @@ pageInformation:
 
 
 content:
-    type: One of [text, image, video, link]
+    type: One of [text, image, video, link, cards]
 
     The other fields depend on type:
 
@@ -33,6 +39,9 @@ content:
     link:
         label: STRING
         url: STRING
+
+    cards: (shows a category's pages as cards; use a category whose pages have webpages, or the links will 404)
+        category: STRING
 
 Example:
 

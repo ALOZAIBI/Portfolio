@@ -1,6 +1,6 @@
 // What: Loads page data (pageInformation) for the routes.
 // How: Reads the ordered slug list of each category from data/page_categories.json and each page
-// from data/page-informations/<slug>.json. Only slugs listed in a category are served.
+// from data/page-informations/<slug>.json. Categories only decide which pages are in lists.
 // The only file that knows page data lives in JSON files. If we move to a database later,
 // this file changes and the routes that call these functions stay the same.
 
@@ -22,16 +22,20 @@ async function readCategories(): Promise<PageCategories> {
 }
 
 /**
- * One page's full data, or null if it isn't listed in any category (hidden)
- * or its JSON file doesn't exist.
+ * One page's full data, or null if its JSON file doesn't exist.
+ * The slug becomes part of a file path, so callers must validate it first (see routes/pages.ts).
  */
 export async function getPage(slug: string): Promise<PageInformation | null> {
-  const categories = await readCategories();
-  // Object.values gives the slug lists; flat() joins them into a single list.
-  if (!Object.values(categories).flat().includes(slug)) {
-    return null;
+  try {
+    const raw = await readFile(path.join(PAGES_DIR, `${slug}.json`), "utf-8");
+    return JSON.parse(raw) as PageInformation;
+  } catch (error) {
+    // ENOENT = "file not found": treat as a missing page. Anything else is a real error.
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return null;
+    }
+    throw error;
   }
-  return readPageFile(slug);
 }
 
 /**
@@ -45,23 +49,9 @@ export async function listPageSummaries(category: string): Promise<PageSummary[]
     return null;
   }
   // Read all page files at the same time rather than one after another.
-  const pages = await Promise.all(categories[category].map((slug) => readPageFile(slug)));
+  const pages = await Promise.all(categories[category].map((slug) => getPage(slug)));
 
   return pages
     .filter((page) => page !== null)
     .map((page) => ({ slug: page.slug, title: page.title, summary: page.summary }));
-}
-
-// Not exported: callers go through getPage, which checks the categories first.
-async function readPageFile(slug: string): Promise<PageInformation | null> {
-  try {
-    const raw = await readFile(path.join(PAGES_DIR, `${slug}.json`), "utf-8");
-    return JSON.parse(raw) as PageInformation;
-  } catch (error) {
-    // ENOENT = "file not found": treat as a missing page. Anything else is a real error.
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      return null;
-    }
-    throw error;
-  }
 }

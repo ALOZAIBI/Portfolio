@@ -15,6 +15,7 @@ backend is TypeScript + Express
 ### Backend
 The backend serves data as pageInformation (JSON) in the format docs/JSONFormat.md the frontend fetches and displays it.
 
+backend/data/page_categories.json holds the page_informations per category. So the frontend can choose which category to fetch.
 
 ### Frontend
 Each page will use the base layout in frontend/src/layouts with the pageInformation slotted in
@@ -22,6 +23,13 @@ Each page will use the base layout in frontend/src/layouts with the pageInformat
 Style is in frontend/src/styles
 
 components are in frontend/src/components
+
+page-information can be presented in multiple components.
+    PageCard displays the title and summary
+    PageContent displays the title and all the content
+    PageCardList displays a category as PageCards
+
+frontend/src/pages/[category]/[slug].astro creates the webpages (/<category>/<slug>). To add a category see docs/JSONFormat.md
 
 
 

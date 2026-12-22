@@ -23,9 +23,15 @@ export type LinkItem = {
   url: string;
 };
 
+// Shows a category's pages as cards. Holds only the category name, not the pages themselves.
+export type CardsItem = {
+  type: "cards";
+  category: string;
+};
+
 // A "discriminated union": the `type` field tells TypeScript which of the shapes
 // above an item is, so after checking `item.type === "image"` it knows `item.src` exists.
-export type ContentItem = TextItem | ImageItem | VideoItem | LinkItem;
+export type ContentItem = TextItem | ImageItem | VideoItem | LinkItem | CardsItem;
 
 export type PageInformation = {
   slug: string;
