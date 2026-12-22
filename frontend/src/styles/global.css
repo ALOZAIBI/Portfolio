@@ -284,6 +284,45 @@ footer a:hover {
   }
 }
 
+/* Home page: experience entries, separated by thin lines */
+.experience-list {
+  list-style: none;         /* remove the bullets */
+  margin: 0;
+  padding: 0;
+}
+
+/* Dates in a fixed column on the left, details on the right */
+.experience {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 0.25rem 1.5rem;      /* between rows (phones), between columns */
+  max-width: none;          /* the lines span the page; only the text inside is limited */
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.experience h3,
+.experience p {
+  margin: 0;
+}
+
+.experience-dates {
+  color: var(--color-muted);
+}
+
+.experience .experience-role {
+  margin-bottom: 0.5rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Phones: dates above the details */
+@media (max-width: 40rem) {
+  .experience {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Text: long lines are hard to read, so stop at about 70 characters */
 article p,
 article li {

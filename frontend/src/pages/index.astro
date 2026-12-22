@@ -1,6 +1,6 @@
 ---
-// What: The home page: a short intro about me, then the content of the backend's home.json.
-// How: The intro is written directly below. The rest is fetched from GET /pages/home at build
+// What: The home page: a short intro about me, my experience, then the content of the backend's home.json.
+// How: The intro and experience are written directly below. The rest is fetched from GET /pages/home at build
 //      time and displayed with ContentItem, not PageContent, so the title "Home" isn't shown.
 import type { PageInformation } from "../../../backend/src/types/pageInformation";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -10,6 +10,22 @@ const response = await fetch("http://localhost:3000/pages/home");
 // Stop the build instead of publishing a broken home page.
 if (!response.ok) throw new Error(`Could not load the home page: ${response.status}`);
 const page: PageInformation = await response.json();
+
+// Most recent first. Kept short on purpose: the CV has the details.
+const experiences = [
+	{
+		company: "Airbus",
+		role: "Intern Software Developer",
+		dates: "Feb 2026 – Aug 2026",
+		text: "Designed a modular Java library for building LLM agents, and integrated it into Cameo Systems Modeler so engineers can query and edit their models in natural language."
+	},
+	{
+		company: "CEA",
+		role: "Intern Software Developer",
+		dates: "May 2025 – Aug 2025",
+		text: "Built a reusable plugin system for magix3D that supports plugins in both C++ and Rust, and prototyped a 3D viewer with OpenCascade and Godot."
+	}
+];
 ---
 
 <BaseLayout>
@@ -34,6 +50,21 @@ const page: PageInformation = await response.json();
 				<path d="M4 21a8 7 0 0 1 16 0z" />
 			</svg>
 		</div>
+	</section>
+	<section>
+		<h2>Experience</h2>
+		<ul class="experience-list">
+			{experiences.map(({ company, role, dates, text }) => (
+				<li class="experience">
+					<p class="experience-dates">{dates}</p>
+					<div>
+						<h3>{company}</h3>
+						<p class="experience-role">{role}</p>
+						<p>{text}</p>
+					</div>
+				</li>
+			))}
+		</ul>
 	</section>
 	{page.content.map((item) => <ContentItem item={item} />)}
 </BaseLayout>
