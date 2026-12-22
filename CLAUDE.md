@@ -32,6 +32,7 @@ Images/videos go in frontend/public/media/<slug>/ and are referenced as /media/.
 Commit directly to main it's fine.
 
 ## Astro
+marked for Markdown installed
 For astro stuff read src/AGENTS.md
 For each astro file start it with a comment as follows
 What: What this file does
