@@ -77,9 +77,42 @@ nav button:hover,
   display: none;
 }
 
+/* Phones: shrink the nav so it fits. If it's wider than the screen, the whole page scrolls
+   sideways and the footer looks cut short. */
+@media (max-width: 40rem) {
+  nav ul {
+    font-size: 1rem;
+  }
+
+  nav a,
+  nav button {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Project titles are too long to sit side by side: stack them, without the | between */
+  .sub-nav {
+    flex-direction: column;
+    text-align: center;
+    font-size: 0.9rem;      /* stay smaller than the main bar */
+  }
+
+  .sub-nav li + li {
+    border-left: none;
+  }
+}
+
 h1 {
   text-align: center;
   font-size: 4rem;
+}
+
+/* Narrow screens: keep the name on one line and clear of the theme button */
+@media (max-width: 50rem) {
+  h1 {
+    font-size: 8vw;         /* 8% of the window width, so it shrinks with the screen */
+    margin-top: 4rem;       /* the button ends 3rem from the top, so start below it */
+  }
 }
 
 /* Name in the header: a link to Home that looks like plain text until hovered */
