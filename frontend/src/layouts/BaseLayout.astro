@@ -1,11 +1,9 @@
 ---
-// What: The shared page shell (head, header, nav, footer, theme toggle) every page is wrapped in.
+// What: The shared page shell (head, header, footer) every page is wrapped in.
 // How: Pages put their own content where <slot/> is. userName is set here because both the
 //      tab title and BaseHeader need it.
 import BaseFooter from "../components/BaseFooter.astro";
 import BaseHeader from "../components/BaseHeader.astro";
-import NavBar from "../components/NavBar.astro";
-import ThemeToggle from "../components/ThemeToggle.astro";
 import "@fontsource-variable/inter"; // the font files, served by our own site
 import "../styles/global.css";
 
@@ -29,11 +27,9 @@ const userName = "Ibrahim AL OZAIBI";
 		</script>
 	</head>
 	<body>
-        <ThemeToggle/>
-        <!-- Everything above the footer: grows to push the footer to the bottom on short pages -->
+        <BaseHeader userName = {userName}/>
+        <!-- Everything between the header and the footer: grows to push the footer to the bottom on short pages -->
         <div class="page">
-            <BaseHeader userName = {userName}/>
-            <NavBar/>
             <article>
                 <slot/> <!-- Where the Actual content will be -->
             </article>

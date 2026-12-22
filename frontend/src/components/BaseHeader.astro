@@ -1,7 +1,17 @@
 ---
-// What: Site header: the owner's name, which links back to Home.
-// How: Gets userName as a prop from BaseLayout; styled in global.css (h1 a).
+// What: Site header, a slim bar: the owner's name (links to Home) on the left, nav and theme button on the right.
+// How: Gets userName as a prop from BaseLayout; styled in global.css (.site-header).
+import NavBar from "./NavBar.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
 const { userName } = Astro.props
 ---
 
-<h1><a href="/">{userName}</a></h1>
+<header class="site-header">
+    <!-- The bar's line spans the window; this inner row lines up with the page content -->
+    <div class="site-header-row">
+        <a class="site-name" href="/">{userName}</a>
+        <NavBar/>
+        <ThemeToggle/>
+    </div>
+</header>

@@ -45,71 +45,79 @@ h3 {
   outline-offset: 3px;
 }
 
-/* NavBar: one centered row, items split by thin vertical lines */
-nav ul {
-  display: flex;            /* put the <li>s side by side */
-  justify-content: center;  /* center the row */
-  list-style: none;         /* remove the bullets */
-  padding: 0;               /* remove the default list indent */
-  font-size: 1.5rem;
+/* Header: slim bar with a thin line below it */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Vertical line between items: every item except the first gets a left border */
-nav li + li {
-  border-left: 1px solid var(--color-text);
+/* Name on the left, nav and theme button on the right */
+.site-header-row {
+  display: flex;
+  flex-wrap: wrap;          /* go to a second row on very narrow screens */
+  align-items: center;
+  gap: 0.25rem 1.5rem;      /* between rows, between items */
+  box-sizing: border-box;   /* same width and padding as .page, so they line up */
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
 }
 
-nav a {
-  display: block;           /* whole box is clickable/hoverable, not just the text */
-  padding: 0.5rem 1.5rem;
+.site-name {
+  margin-right: auto;       /* take the free space, which pushes the rest to the right */
   color: var(--color-text);
-  text-decoration: none;    /* remove the underline */
-  transition: background 0.15s, color 0.15s;
-}
-
-/* Hover and current section: swap bg and text, i.e. the opposite theme's look */
-nav a:hover,
-nav a[aria-current] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
-/* Phones: shrink the nav so it fits. If it's wider than the screen, the whole page scrolls
-   sideways and the footer looks cut short. */
-@media (max-width: 40rem) {
-  nav ul {
-    font-size: 1rem;
-  }
-
-  nav a {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-  }
-}
-
-h1 {
-  text-align: center;
-  font-size: 4rem;
-}
-
-/* Narrow screens: keep the name on one line and clear of the theme button */
-@media (max-width: 50rem) {
-  h1 {
-    font-size: 8vw;         /* 8% of the window width, so it shrinks with the screen */
-    margin-top: 4rem;       /* the button ends 3rem from the top, so start below it */
-  }
-}
-
-/* Name in the header: a link to Home that looks like plain text until hovered */
-h1 a {
-  color: var(--color-text);
+  font-weight: 700;
   text-decoration: none;    /* remove the underline */
   transition: color 0.15s;  /* fade the color change instead of jumping */
 }
 
-/* Hover: switch to the accent (link) color to show it's clickable */
-h1 a:hover {
+.site-name:hover {
   color: var(--color-accent);
+}
+
+/* NavBar: links side by side */
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;         /* remove the bullets */
+  margin: 0;
+  padding: 0;               /* remove the default list indent */
+}
+
+nav a {
+  display: block;           /* the padding makes the clickable area taller */
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent; /* reserves the underline's space, so nothing moves */
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+nav a:hover {
+  color: var(--color-text);
+}
+
+/* Current section: amber underline */
+nav a[aria-current] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Phones: tighten the bar so it fits on one row */
+@media (max-width: 40rem) {
+  .site-header-row {
+    column-gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+}
+
+/* Page title */
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem); /* follows the window width, between these two limits */
+  margin: 2.5rem 0 1rem;
 }
 
 body {
@@ -125,7 +133,7 @@ body {
   margin: 0;
 }
 
-/* Everything above the footer */
+/* Everything between the header and the footer */
 .page {
   flex-grow: 1;             /* take the leftover height, which pushes the footer down */
 
@@ -185,17 +193,35 @@ footer a:hover {
   mask-image: url("/icons/linkedin.svg");
 }
 
-/* Theme switch button, pinned to the top-right corner of the window */
+/* Theme switch button */
 #theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  font-size: 1.5rem;
-  background: var(--color-bg);
+  display: grid;
+  place-items: center;      /* center the icon */
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: none;
   color: var(--color-text);
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+#theme-toggle:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+#theme-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Show only the icon of the mode you'd switch TO */
+:root:not([data-theme="light"]) .icon-moon,
+:root[data-theme="light"] .icon-sun {
+  display: none;
 }
 
 /* Text: long lines are hard to read, so stop at about 70 characters */
