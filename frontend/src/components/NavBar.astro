@@ -1,49 +1,25 @@
 ---
-// What: Site navigation: main bar (Home | Projects | CV | Contact) plus a smaller
-//       project sub-bar under it that lists the pages in the backend's "projects" category.
-// How: Fetches GET /pages?category=projects at build time to fill the sub-bar. Clicking the Projects
-//      button shows/hides the sub-bar (script below); it starts open on /projects/* routes.
-const response = await fetch("http://localhost:3000/pages?category=projects");
-// The response fields used here, see docs/JSONFormat.md
-type PageLink = { slug: string; title: string };
-const pages: PageLink[] = await response.json();
+// What: Site navigation: Home | Projects | CV | Contact, with the current section highlighted.
+// How: Compares each link to the page's URL at build time and marks the match with
+//      aria-current, which global.css styles and screen readers announce.
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/projects", label: "Projects" },
+    { href: "/cv", label: "CV" },
+    { href: "/contact", label: "Contact" },
+];
 
-// On a project page, start with the sub-bar open so you can see where you are.
-const onProjectPage = Astro.url.pathname.startsWith("/projects/");
+// First part of the URL, so /projects/weather-app also counts as /projects. Home gives "/".
+const currentSection = "/" + Astro.url.pathname.split("/")[1];
+// Below, aria-current={undefined} makes Astro leave the attribute out.
 ---
 
 <nav>
-    <ul class="main-nav">
-        <li><a href="/">Home</a></li>
-        <li>
-            <!-- A button, not a link: clicking it doesn't navigate, it toggles the sub-bar -->
-            <button
-                id="projects-toggle"
-                aria-expanded={onProjectPage ? "true" : "false"}
-                aria-controls="project-nav"
-            >Projects</button>
-        </li>
-        <li><a href="/cv">CV</a></li>
-        <li><a href="/contact">Contact</a></li>
-    </ul>
-
-    <ul id="project-nav" class="sub-nav" hidden={!onProjectPage}>
-        {pages.map((page) => (
+    <ul>
+        {links.map(({ href, label }) => (
             <li>
-                <a href={`/projects/${page.slug}`}>{page.title}</a>
+                <a href={href} aria-current={href === currentSection ? "true" : undefined}>{label}</a>
             </li>
         ))}
     </ul>
 </nav>
-
-<script>
-  // Runs in the visitor's browser: show/hide the project sub-bar.
-  const toggle = document.getElementById("projects-toggle")!;
-  const subNav = document.getElementById("project-nav")!;
-
-  toggle.addEventListener("click", () => {
-    subNav.hidden = !subNav.hidden;
-    // aria-expanded tells screen readers whether the menu is open; CSS also uses it.
-    toggle.setAttribute("aria-expanded", String(!subNav.hidden));
-  });
-</script>

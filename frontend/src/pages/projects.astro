@@ -1,0 +1,11 @@
+---
+// What: The Projects page (/projects): every page of the "projects" category as a card.
+// How: PageCardList fetches the category and renders the cards.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageCardList from "../components/page-information/PageCardList.astro";
+---
+
+<BaseLayout>
+	<h2>Projects</h2>
+	<PageCardList category="projects" />
+</BaseLayout>
