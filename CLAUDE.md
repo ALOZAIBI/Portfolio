@@ -20,13 +20,15 @@ backend/data/page_categories.json holds the page_informations per category. So t
 ### Frontend
 Each page will use the base layout in frontend/src/layouts with the pageInformation slotted in
 
+The home page's intro and experience are written directly in frontend/src/pages/index.astro, not served by the backend.
+
 Style is in frontend/src/styles
 
 components are in frontend/src/components
 
 page-information can be presented in multiple components.
-    PageCard displays the title and summary
-    PageContent displays the title and all the content
+    PageCard displays the thumbnail, context, title, summary and tags
+    PageContent displays the context, title, tags and all the content
     PageCardList displays a category as PageCards
 
 frontend/src/pages/[category]/[slug].astro creates the webpages (/<category>/<slug>). To add a category see docs/JSONFormat.md
