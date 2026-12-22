@@ -220,3 +220,33 @@ article video {
     width: 100%;
   }
 }
+
+/* Link that looks like a button */
+.button {
+  display: inline-block;    /* so the vertical padding takes up space */
+  padding: 0.5rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: 0.5rem;
+  text-decoration: none;    /* remove the underline */
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--color-text);
+}
+
+/* CV page: the preview image, which links to the PDF */
+.cv-preview img {
+  display: block;
+  box-sizing: border-box;   /* count the border as part of the width */
+  width: 100%;
+  height: auto;             /* keep the proportions when the width shrinks */
+  border: 1px solid var(--color-text); /* the white page would blend into the light theme */
+  border-radius: 1rem;      /* rounded corners */
+}
+
+/* Center the download button below the preview */
+.cv-download {
+  text-align: center;
+}

@@ -1,0 +1,21 @@
+---
+// What: The CV page (/cv): an image preview that opens the PDF, with a download button below.
+// How: Both files are static, in public/cv. The preview is made from the PDF, so after changing
+//      the CV, regenerate it from frontend/public/cv:
+//      pdftoppm -r 150 -png -singlefile Ibrahim_AL-OZAIBI_CV.pdf cv-preview
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const pdf = "/cv/Ibrahim_AL-OZAIBI_CV.pdf";
+---
+
+<BaseLayout>
+	<h2>CV</h2>
+	<!-- width/height: the image's real size, so the browser reserves its space before it loads -->
+	<a class="cv-preview" href={pdf} target="_blank">
+		<img src="/cv/cv-preview.png" alt="Preview of my CV (opens the PDF in a new tab)" width="1275" height="1651" />
+	</a>
+	<p class="cv-download">
+		<!-- download: save the file instead of opening it -->
+		<a class="button" href={pdf} download>Download PDF</a>
+	</p>
+</BaseLayout>
