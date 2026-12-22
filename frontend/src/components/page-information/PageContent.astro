@@ -1,0 +1,14 @@
+---
+// What: One page shown in full: its title, then all of its content in order.
+// How: Renders one ContentItem per entry of page.content.
+import type { PageInformation } from "../../../../backend/src/types/pageInformation";
+import ContentItem from "./ContentItem.astro";
+
+type Props = { page: PageInformation };
+const { page } = Astro.props;
+
+// The title is an h2 because the site header already uses the h1.
+---
+
+<h2>{page.title}</h2>
+{page.content.map((item) => <ContentItem item={item} />)}

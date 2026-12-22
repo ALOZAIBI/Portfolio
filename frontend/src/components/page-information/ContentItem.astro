@@ -1,0 +1,20 @@
+---
+// What: Shows one item of a page's content: text, image, video, link or cards.
+// How: Checks item.type and renders the matching HTML. For a new content type, add a line here.
+import { marked } from "marked";
+// Renamed to Item because this component is already called ContentItem.
+import type { ContentItem as Item } from "../../../../backend/src/types/pageInformation";
+import PageCardList from "./PageCardList.astro";
+
+type Props = { item: Item };
+const { item } = Astro.props;
+
+// Below, set:html inserts the HTML made by marked without escaping it.
+// That's safe only because we write the JSON ourselves.
+---
+
+{item.type === "text" && <div set:html={marked.parse(item.text)} />}
+{item.type === "image" && <img src={item.src} alt={item.alt} />}
+{item.type === "video" && <video src={item.src} controls />}
+{item.type === "link" && <p><a href={item.url}>{item.label}</a></p>}
+{item.type === "cards" && <PageCardList category={item.category} />}

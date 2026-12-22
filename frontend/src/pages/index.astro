@@ -1,7 +1,16 @@
 ---
+// What: The home page. Its content comes from the backend's home.json.
+// How: Fetches GET /pages/home at build time and displays it with PageContent.
+import type { PageInformation } from "../../../backend/src/types/pageInformation";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageContent from "../components/page-information/PageContent.astro";
+
+const response = await fetch("http://localhost:3000/pages/home");
+// Stop the build instead of publishing a broken home page.
+if (!response.ok) throw new Error(`Could not load the home page: ${response.status}`);
+const page: PageInformation = await response.json();
 ---
 
 <BaseLayout userName="Ibrahim AL OZAIBI">
-	<p>This is some text here !</p>
+	<PageContent page={page} />
 </BaseLayout>

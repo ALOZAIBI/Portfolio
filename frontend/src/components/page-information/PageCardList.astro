@@ -1,0 +1,18 @@
+---
+// What: Shows every page of a category as PageCards, in the category's display order.
+// How: Fetches GET /pages?category=... at build time and renders one PageCard per page.
+import type { PageSummary } from "../../../../backend/src/types/pageInformation";
+import PageCard from "./PageCard.astro";
+
+type Props = { category: string };
+const { category } = Astro.props;
+
+const response = await fetch(`http://localhost:3000/pages?category=${category}`);
+// Stop the build on a mistyped category instead of publishing a broken page.
+if (!response.ok) throw new Error(`Could not load category "${category}": ${response.status}`);
+const pages: PageSummary[] = await response.json();
+---
+
+<div class="page-card-list">
+    {pages.map((page) => <PageCard page={page} category={category} />)}
+</div>

@@ -1,0 +1,13 @@
+---
+// What: One page shown as a small card (title + summary) linking to its webpage.
+// How: Only displays the props it receives; PageCardList does the fetching.
+import type { PageSummary } from "../../../../backend/src/types/pageInformation";
+
+type Props = { page: PageSummary; category: string };
+const { page, category } = Astro.props;
+---
+
+<a class="page-card" href={`/${category}/${page.slug}`}>
+    <h3>{page.title}</h3>
+    <p>{page.summary}</p>
+</a>

@@ -1,0 +1,37 @@
+---
+// What: Creates one webpage per page of each category listed below, at /<category>/<slug>.
+// How: getStaticPaths returns every category + slug pair; Astro runs the rest of the file once per pair.
+import type { PageInformation, PageSummary } from "../../../../backend/src/types/pageInformation";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageContent from "../../components/page-information/PageContent.astro";
+
+// Astro calls this itself to know which webpages exist.
+export async function getStaticPaths() {
+	// Categories whose pages get a webpage. Must be declared in here: Astro runs this
+	// function separately, so it can't see variables from the rest of the file.
+	const categories = ["projects"];
+	const paths = [];
+
+	for (const category of categories) {
+		const response = await fetch(`http://localhost:3000/pages?category=${category}`);
+		if (!response.ok) throw new Error(`Could not load category "${category}": ${response.status}`);
+		const pages: PageSummary[] = await response.json();
+
+		for (const page of pages) {
+			// The names must match the [category] and [slug] in this file's path.
+			paths.push({ params: { category, slug: page.slug } });
+		}
+	}
+	return paths;
+}
+
+// From here on: runs once per webpage, with that webpage's slug.
+const { slug } = Astro.params;
+const response = await fetch(`http://localhost:3000/pages/${slug}`);
+if (!response.ok) throw new Error(`Could not load page "${slug}": ${response.status}`);
+const page: PageInformation = await response.json();
+---
+
+<BaseLayout userName="Ibrahim AL OZAIBI">
+	<PageContent page={page} />
+</BaseLayout>

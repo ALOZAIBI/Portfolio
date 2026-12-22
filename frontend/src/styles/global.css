@@ -117,3 +117,30 @@ a {
   border-radius: 0.5rem;
   cursor: pointer;
 }
+
+/* Page content: keep large images/videos inside the page width */
+article img,
+article video {
+  max-width: 100%;
+}
+
+/* Cards: as many equal columns as fit, each at least 16rem wide */
+.page-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+/* The whole card is a link */
+.page-card {
+  padding: 1rem;
+  border: 1px solid var(--color-text);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  text-decoration: none;    /* remove the underline */
+  transition: border-color 0.15s;
+}
+
+.page-card:hover {
+  border-color: var(--color-accent);
+}

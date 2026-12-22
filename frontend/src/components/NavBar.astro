@@ -2,14 +2,14 @@
 // What: Site navigation: main bar (Home | Projects | CV | Contact) plus a smaller
 //       project sub-bar under it that lists the pages in the backend's "projects" category.
 // How: Fetches GET /pages?category=projects at build time to fill the sub-bar. Clicking the Projects
-//      button shows/hides the sub-bar (script below); it starts open on /pages/* routes.
+//      button shows/hides the sub-bar (script below); it starts open on /projects/* routes.
 const response = await fetch("http://localhost:3000/pages?category=projects");
 // The response fields used here, see docs/JSONFormat.md
 type PageLink = { slug: string; title: string };
 const pages: PageLink[] = await response.json();
 
 // On a project page, start with the sub-bar open so you can see where you are.
-const onProjectPage = Astro.url.pathname.startsWith("/pages/");
+const onProjectPage = Astro.url.pathname.startsWith("/projects/");
 ---
 
 <nav>
@@ -30,7 +30,7 @@ const onProjectPage = Astro.url.pathname.startsWith("/pages/");
     <ul id="project-nav" class="sub-nav" hidden={!onProjectPage}>
         {pages.map((page) => (
             <li>
-                <a href={`/pages/${page.slug}`}>{page.title}</a>
+                <a href={`/projects/${page.slug}`}>{page.title}</a>
             </li>
         ))}
     </ul>
