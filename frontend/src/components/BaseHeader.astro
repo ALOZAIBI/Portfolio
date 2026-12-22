@@ -1,16 +1,18 @@
 ---
 // What: Site header, a slim bar: the owner's name (links to Home) on the left, nav and theme button on the right.
 // How: Gets userName as a prop from BaseLayout; styled in global.css (.site-header).
+//      The name is left out on the home page, where the intro already shows it in large.
 import NavBar from "./NavBar.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
 const { userName } = Astro.props
+const isHome = Astro.url.pathname === "/";
 ---
 
 <header class="site-header">
     <!-- The bar's line spans the window; this inner row lines up with the page content -->
     <div class="site-header-row">
-        <a class="site-name" href="/">{userName}</a>
+        {!isHome && <a class="site-name" href="/">{userName}</a>}
         <NavBar/>
         <ThemeToggle/>
     </div>
