@@ -8,11 +8,6 @@
       "text": "This is the home"
     },
     {
-        "type": "image",
-        "src" : "/media/Screenshot.png",
-        "alt" : "A screnshot"
-    },
-    {
         "type": "cards",
         "category":"projects"
     },
