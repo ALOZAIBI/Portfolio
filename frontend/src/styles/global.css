@@ -224,6 +224,30 @@ footer a:hover {
   display: none;
 }
 
+/* Home page: the intro at the top */
+.intro {
+  padding: 4rem 0 2rem;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 7vw, 4rem); /* bigger than other pages' titles */
+  margin: 0;
+}
+
+.intro-role {
+  margin: 0.5rem 0 1.25rem;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.intro-text {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+}
+
 /* Text: long lines are hard to read, so stop at about 70 characters */
 article p,
 article li {
@@ -293,13 +317,36 @@ article video {
   padding: 0.5rem 1.5rem;
   background: var(--color-accent);
   color: var(--color-bg);
+  border: 1px solid var(--color-accent);
   border-radius: 0.5rem;
+  font-weight: 600;
   text-decoration: none;    /* remove the underline */
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .button:hover {
   background: var(--color-text);
+  border-color: var(--color-text);
+}
+
+/* Less important button: outline only */
+.button-secondary {
+  background: none;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.button-secondary:hover {
+  background: none;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Buttons side by side, wrapping on narrow screens */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* CV page: the preview image, which links to the PDF */

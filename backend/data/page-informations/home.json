@@ -5,15 +5,11 @@
   "content": [
     {
       "type": "text",
-      "text": "This is the home"
+      "text": "## Projects"
     },
     {
-        "type": "cards",
-        "category":"projects"
-    },
-    {
-        "type":"text",
-        "text": "*This* is another Text\n\nYoo\tYoo"
+      "type": "cards",
+      "category": "projects"
     }
   ]
 }
