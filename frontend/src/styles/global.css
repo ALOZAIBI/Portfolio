@@ -485,12 +485,29 @@ article > .page-context {
   gap: 0.75rem;
 }
 
+/* CV page: one centered column, narrower than the page but still readable */
+.cv {
+  max-width: 48rem;
+  margin: 0 auto;           /* split the leftover space evenly */
+}
+
+/* Title on the left, download button on the right, in line with the image's edges */
+.cv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2.5rem 0 1.5rem;
+}
+
+.cv-header h1 {
+  margin: 0;                /* the row has the margins, so the title and button stay level */
+}
+
 /* CV page: the preview image, which links to the PDF */
 .cv-preview img {
   display: block;
   box-sizing: border-box;   /* count the border as part of the width */
   width: 100%;
-  max-width: 48rem;         /* still readable, without filling the whole page */
   height: auto;             /* keep the proportions when the width shrinks */
   border: 1px solid var(--color-border); /* the white page would blend into the light theme */
   border-radius: 0.75rem;   /* rounded corners */
