@@ -33,5 +33,5 @@ export type PageInformation = {
   content: ContentItem[];
 };
 
-// What GET /pages returns for each page: just enough to build a list of links.
+// What GET /pages?category=... returns for each page: just enough to build a list of links.
 export type PageSummary = Pick<PageInformation, "slug" | "title">;

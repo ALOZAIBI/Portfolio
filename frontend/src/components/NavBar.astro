@@ -1,10 +1,10 @@
 ---
 // What: Site navigation: main bar (Home | Projects | CV | Contact) plus a smaller
-//       project sub-bar under it that lists every page from the backend.
-// How: Fetches GET /pages at build time to fill the sub-bar. Clicking the Projects
+//       project sub-bar under it that lists the pages in the backend's "projects" category.
+// How: Fetches GET /pages?category=projects at build time to fill the sub-bar. Clicking the Projects
 //      button shows/hides the sub-bar (script below); it starts open on /pages/* routes.
-const response = await fetch("http://localhost:3000/pages");
-// Shape of GET /pages, see docs/JSONFormat.md
+const response = await fetch("http://localhost:3000/pages?category=projects");
+// Shape of the response, see docs/JSONFormat.md
 type PageLink = { slug: string; title: string };
 const pages: PageLink[] = await response.json();
 

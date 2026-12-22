@@ -1,11 +1,12 @@
 The pageInformation JSON's that the backend would provide to the frontend will be of the following format.
 
-The order of pageInformations given is in backend/data/page_information_order.json
+Pages are grouped into categories in backend/data/page_categories.json: each key is a category, its value is the slugs in display order.
+To add a category, add a key to that file (no backend code changes). A page can be in several categories; a page in none is hidden.
 
 Endpoints:
 
-    GET /pages         → [{ slug, title }, ...] in display order
-    GET /pages/:slug   → the full pageInformation, or 404 if it isn't listed in the order file or doesn't exist
+    GET /pages?category=projects   → [{ slug, title }, ...] in display order, 400 if category is missing, 404 if it doesn't exist
+    GET /pages/:slug               → the full pageInformation, or 404 if it isn't listed in any category or doesn't exist
 
 pageInformation:
     slug: STRING 
