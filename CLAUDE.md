@@ -41,7 +41,7 @@ Commit directly to main it's fine.
 
 ## Astro
 marked for Markdown installed
-For astro stuff read src/AGENTS.md
+For astro stuff read frontend/AGENTS.md
 For each astro file start it with a comment as follows
 What: What this file does
 How: How this file does it (if pertinent)

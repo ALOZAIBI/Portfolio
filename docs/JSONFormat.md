@@ -6,7 +6,7 @@ A page can be in several categories; a page in none isn't in any list, but can s
 To add a category (no backend code changes):
 
     1. Add a key to backend/data/page_categories.json
-    2. If each of its pages should have a webpage at /<category>/<slug>, add its name to the categories array in frontend/src/pages/[category]/[slug].astro. Skip this for a category only shown as cards.
+    2. Add its name to the categories array in frontend/src/pages/[category]/[slug].astro, so each of its pages gets a webpage at /<category>/<slug>. Cards link to these webpages.
     3. Rebuild the frontend with the backend running
 
 Endpoints:
