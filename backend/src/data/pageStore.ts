@@ -39,7 +39,7 @@ export async function getPage(slug: string): Promise<PageInformation | null> {
 }
 
 /**
- * Slug, title, summary and thumbnail (if any) of every page in a category, in display order,
+ * Slug, title, summary, thumbnail and tags (if any) of every page in a category, in display order,
  * or null if the category doesn't exist. Listed pages with no file are skipped.
  */
 export async function listPageSummaries(category: string): Promise<PageSummary[] | null> {
@@ -58,5 +58,6 @@ export async function listPageSummaries(category: string): Promise<PageSummary[]
       title: page.title,
       summary: page.summary,
       thumbnail: page.thumbnail, // undefined if the page has none; res.json then leaves it out
+      tags: page.tags, // same
     }));
 }

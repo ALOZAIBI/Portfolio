@@ -2,6 +2,7 @@
   "slug": "todo-app",
   "title": "Todo App (Placeholder)",
   "summary": "A simple to-do list that runs in the browser",
+  "tags": ["JavaScript", "localStorage"],
   "content": [
     {
       "type": "text",

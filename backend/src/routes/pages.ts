@@ -11,7 +11,7 @@ export const pagesRouter = Router();
 // so this stops requests like "../../secret" from reaching other files.
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 
-// GET /pages?category=projects → [{ slug, title, summary, thumbnail? }, ...] in display order
+// GET /pages?category=projects → [{ slug, title, summary, thumbnail?, tags? }, ...] in display order
 pagesRouter.get("/", async (req, res) => {
   const { category } = req.query;
 

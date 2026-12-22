@@ -268,46 +268,89 @@ article video {
   max-width: 100%;
 }
 
-/* Cards: one full-width card per row. For several per row, add grid-template-columns */
+/* Cards: two per row */
 .page-card-list {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
 }
 
-/* The whole card is a link: thumbnail on the left, text on the right */
+/* The whole card is a link: thumbnail on top, text below */
 .page-card {
   display: flex;
-  gap: 1rem;
+  flex-direction: column;
+  overflow: hidden;         /* cut the thumbnail's corners to the card's round ones */
   background: var(--color-surface);
-  padding: 1rem;
-  border: 1px solid var(--color-text);
-  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
   color: var(--color-text);
   text-decoration: none;    /* remove the underline */
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, transform 0.15s;
 }
 
 .page-card:hover {
   border-color: var(--color-accent);
+  transform: translateY(-3px); /* lift slightly */
+}
+
+/* Visitors who asked their system for less motion: no lift */
+@media (prefers-reduced-motion: reduce) {
+  .page-card:hover {
+    transform: none;
+  }
 }
 
 .page-card-thumbnail {
-  width: 16rem;
-  flex-shrink: 0;           /* long text must not squeeze the image */
-  align-self: flex-start;   /* keep its own height instead of stretching to the card's */
+  width: 100%;
   aspect-ratio: 16 / 9;     /* same shape on every card */
   object-fit: cover;        /* crop to that shape instead of distorting */
-  border-radius: 0.25rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-/* Phones: thumbnail on top of the text, using the card's full width */
-@media (max-width: 40rem) {
-  .page-card {
-    flex-direction: column;
-  }
+/* Stand-in for a missing thumbnail: the title's first letter, centered */
+.page-card-letter {
+  display: grid;
+  place-items: center;
+  background: var(--color-footer);
+  color: var(--color-accent);
+  font-size: 4rem;
+  font-weight: 700;
+}
 
-  .page-card-thumbnail {
-    width: 100%;
+.page-card-text {
+  padding: 1.25rem;
+}
+
+.page-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.page-card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Tags: small rounded labels in a row */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;         /* remove the bullets */
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.tags li {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  font-size: 0.8125rem;
+}
+
+/* Phones: one card per row */
+@media (max-width: 40rem) {
+  .page-card-list {
+    grid-template-columns: 1fr;
   }
 }
 

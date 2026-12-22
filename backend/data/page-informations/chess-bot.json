@@ -2,6 +2,7 @@
   "slug": "chess-bot",
   "title": "Chess Bot (Placeholder)",
   "summary": "A chess engine you can play against in the terminal",
+  "tags": ["Python", "Minimax"],
   "content": [
     {
       "type": "text",

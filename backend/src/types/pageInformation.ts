@@ -38,8 +38,9 @@ export type PageInformation = {
   title: string;
   summary: string; // One short sentence, plain text
   thumbnail?: { src: string; alt: string }; // Optional picture for the page's card
+  tags?: string[]; // Optional short labels for the page's card, e.g. the technologies used
   content: ContentItem[];
 };
 
 // What GET /pages?category=... returns for each page: enough to build links or cards.
-export type PageSummary = Pick<PageInformation, "slug" | "title" | "summary" | "thumbnail">;
+export type PageSummary = Pick<PageInformation, "slug" | "title" | "summary" | "thumbnail" | "tags">;
