@@ -364,6 +364,24 @@ article li {
   font-size: 0.875em;       /* em: relative to the text around it */
 }
 
+/* Tables: full width, with a thin line under each row */
+.page-text table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse; /* no gaps between cells, so the lines are continuous */
+}
+
+.page-text th,
+.page-text td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.page-text th {
+  background: var(--color-surface);
+}
+
 /* Quote: muted text with an amber line on the left */
 blockquote {
   margin: 1.5rem 0;
