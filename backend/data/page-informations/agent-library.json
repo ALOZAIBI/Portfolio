@@ -1,0 +1,22 @@
+{
+    "slug":"agent-library",
+    "title":"LLM Agent Library",
+    "context" : "Airbus Internship",
+    "tags" : ["java","Agents","OpenAI API","Context Injection"],
+    "thumbnail":
+        {
+            "src":"/media/AgentLibrary/canvas.png",
+            "alt":"placeholder UML"
+    }  ,
+    "content":[
+        {
+            "type" : "text",
+            "text" : "Placeholder"
+    },
+     {
+            "type" : "image",
+            "src":"/media/AgentLibrary/canvas.png",
+            "alt":"placeholder UML"
+    } 
+    ]
+}
