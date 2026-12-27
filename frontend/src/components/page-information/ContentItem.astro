@@ -13,8 +13,8 @@ const { item } = Astro.props;
 // That's safe only because we write the JSON ourselves.
 ---
 
-{item.type === "text" && <div set:html={marked.parse(item.text)} />}
-{item.type === "image" && <img src={item.src} alt={item.alt} />}
-{item.type === "video" && <video src={item.src} controls />}
+{item.type === "text" && <div class="page-text" set:html={marked.parse(item.text)} />}
+{item.type === "image" && <img class="page-media" src={item.src} alt={item.alt} />}
+{item.type === "video" && <video class="page-media" src={item.src} controls />}
 {item.type === "link" && <p><a class="button" href={item.url}>{item.label}</a></p>}
 {item.type === "cards" && <PageCardList category={item.category} />}

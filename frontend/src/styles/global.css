@@ -329,6 +329,41 @@ article li {
   max-width: 70ch;
 }
 
+/* Text of a page's content: fills the page width, with both edges straight */
+.page-text p,
+.page-text li {
+  max-width: none;          /* cancels the 70ch limit above */
+  text-align: justify;
+  hyphens: auto;            /* split long words, so justifying leaves smaller gaps */
+}
+
+/* Phones: lines are too short to justify without big gaps between words */
+@media (max-width: 40rem) {
+  .page-text p,
+  .page-text li {
+    text-align: left;
+  }
+}
+
+/* Code blocks: a box that stands out from the text */
+.page-text pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;         /* long lines scroll inside the box, not the whole page */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Code inside a sentence: small highlighted label. ":not(pre) >" leaves the blocks above alone */
+.page-text :not(pre) > code {
+  padding: 0.125rem 0.375rem;
+  background: var(--color-surface);
+  border-radius: 0.25rem;
+  font-size: 0.875em;       /* em: relative to the text around it */
+}
+
 /* Quote: muted text with an amber line on the left */
 blockquote {
   margin: 1.5rem 0;
@@ -341,6 +376,12 @@ blockquote {
 article img,
 article video {
   max-width: 100%;
+}
+
+/* Images and videos in a page's content: space above and below */
+.page-media {
+  display: block;
+  margin: 1.5rem 0;
 }
 
 /* Cards: two per row */
