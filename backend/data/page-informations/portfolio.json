@@ -1,0 +1,13 @@
+{
+  "slug": "portfolio",
+  "title": "This Portfolio",
+  "summary": "The website you are on, built with a separate frontend and backend.",
+  "context": "Personal",
+  "tags": ["TypeScript", "Astro", "Express", "REST API"],
+  "content": [
+    {
+      "type": "text",
+      "src": "portfolio-1.md"
+    }
+  ]
+}

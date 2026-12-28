@@ -1,0 +1,13 @@
+{
+  "slug": "opencascade-viewer",
+  "title": "3D Viewer with OpenCascade and Godot",
+  "summary": "A prototype for viewing and manipulating 3D geometry, made to evaluate alternatives to magix3D's Qt-based solution.",
+  "context": "CEA Internship",
+  "tags": ["C#", "C++", "Godot", "OpenCascade", "Shaders"],
+  "content": [
+    {
+      "type": "text",
+      "src": "opencascade-viewer-1.md"
+    }
+  ]
+}

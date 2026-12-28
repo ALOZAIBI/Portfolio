@@ -1,0 +1,13 @@
+{
+  "slug": "restick",
+  "title": "ReStick",
+  "summary": "A roguelike game I designed and developed, from the mechanics and levels to the art and enemy AI.",
+  "context": "Personal",
+  "tags": ["Unity", "Game Development", "Game Design", "Game AI"],
+  "content": [
+    {
+      "type": "text",
+      "src": "restick-1.md"
+    }
+  ]
+}

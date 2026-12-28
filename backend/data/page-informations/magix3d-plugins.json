@@ -1,0 +1,27 @@
+{
+  "slug": "magix3d-plugins",
+  "title": "Plugin System for magix3D",
+  "summary": "A plugin system prototype that lets software be extended with plugins written in C++ or Rust.",
+  "thumbnail": {
+    "src": "/media/magix3d-plugins/thumbnail.png",
+    "alt": "Logo of magix3D plugin system"
+  },
+  "context": "CEA Internship",
+  "tags": ["C++", "Rust", "Plugin Systems", "Interoperability"],
+  "content": [
+    {
+      "type": "text",
+      "src": "magix3d-plugins-1.md"
+    },
+    {
+      "type": "image",
+      "src": "/media/magix3d-plugins/uml.png",
+      "alt": "UML class diagram of the plugin system in magix3D",
+      "caption": "Simplified diagram of the magix3D implementation"
+    },
+    {
+      "type": "text",
+      "src": "magix3d-plugins-2.md"
+    }
+  ]
+}
