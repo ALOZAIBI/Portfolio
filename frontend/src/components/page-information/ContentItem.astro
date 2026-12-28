@@ -10,7 +10,7 @@ type Props = { item: Item };
 const { item } = Astro.props;
 
 // Below, set:html inserts the HTML made by marked without escaping it.
-// That's safe only because we write the JSON ourselves.
+// That's safe only because we write the JSON and Markdown ourselves.
 ---
 
 {item.type === "text" && <div class="page-text" set:html={marked.parse(item.text)} />}

@@ -29,8 +29,13 @@ content:
 
     The other fields depend on type:
 
-    text:
+    text: (exactly one of these two fields)
         text: STRING (Markdown)
+        src: STRING, name of a Markdown file in backend/data/page-texts, e.g. weather-app-1.md
+
+        Files are named <slug>-<order>.md, where order counts the page's Markdown files from 1, top to bottom.
+        Use one file per block of text: start a new one only after another type of item, e.g. an image.
+        The backend replaces src with the file's text, so GET /pages/:slug always returns text.
 
     image:
         src: STRING
@@ -63,7 +68,7 @@ Example:
   "content": [
     {
       "type": "text",
-      "text": "## Overview\nA small app that shows the **weekly forecast** for any city."
+      "src": "weather-app-1.md"
     },
     {
       "type": "image",
@@ -72,7 +77,7 @@ Example:
     },
     {
       "type": "text",
-      "text": "## What I learned\n- Calling a public REST API\n- Handling loading and error states"
+      "src": "weather-app-2.md"
     },
     {
       "type": "link",
