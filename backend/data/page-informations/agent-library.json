@@ -25,12 +25,22 @@
     },
     {
       "type": "image",
+      "src": "/media/AgentLibrary/architecture_uml.png",
+      "alt": "UML class diagram: ChatBot uses Context, keeps a history of ChatMessages, and is linked to a CommandExecutionHook and a CommandsExecutor, which holds Tools and the Commands they create",
+      "caption":"Simplified diagram of the library's main classes"
+    },
+    {
+      "type": "text",
+      "src": "agent-library-2.md"
+    },
+    {
+      "type": "image",
       "src": "/media/AgentLibrary/Car_Creation_prompt.png",
       "alt": "Chat panel with Project Root in context, where the user asks: Create a car with wheels"
     },
     {
       "type": "text",
-      "src": "agent-library-2.md"
+      "src": "agent-library-3.md"
     },
     {
       "type": "image",
@@ -39,7 +49,16 @@
     },
     {
       "type": "text",
-      "src": "agent-library-3.md"
+      "src": "agent-library-4.md"
+    },
+     {
+      "type": "image",
+      "src": "/media/AgentLibrary/virtual_id.png",
+      "alt": "Before approval, Car has the virtual ID VTL 1, which Wheels uses as its parent ID. After Car is created, both use its real ID, #324"
+    },
+    {
+      "type": "text",
+      "src": "agent-library-5.md"
     }
   ]
 }
