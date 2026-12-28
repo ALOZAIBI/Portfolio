@@ -11,13 +11,13 @@
   ],
   "thumbnail": {
     "src": "/media/AgentLibrary/Thumbnail.png",
-    "alt": "placeholder UML"
+    "alt": "example of llm chat"
   },
   "content": [
     {
       "type": "image",
       "src": "/media/AgentLibrary/Chat_example.png",
-      "alt": "placeholder UML"
+      "alt": "example of llm chat"
     },
     {
       "type": "text",
