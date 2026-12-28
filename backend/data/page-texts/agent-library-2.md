@@ -1,0 +1,1 @@
+The agent works out that it needs two actions, in order: create `Car`, then create `Wheels` inside it. The engineer sees both planned actions and accepts or rejects them. Until then, nothing changes in the model.

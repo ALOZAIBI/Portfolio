@@ -21,23 +21,7 @@
     },
     {
       "type": "text",
-      "text": "## Overview\n\nAt Airbus Defence and Space, engineers could already chat with an LLM, but only in a browser. It knew nothing about the model they were working on and couldn't act on it.\n\nDuring my internship I designed and built a Java library that brings LLM agents into existing software. It is a prototype, made to prove that the idea works and to find out what users need. It handles the API calls, conversation history, context and tool calls, so developers can focus on what the agent should do in their application.\n\nI then used it in two very different places: an assistant inside Cameo Systems Modeler, a systems engineering tool, and an automated program that checks that systems described in several languages say the same thing in each one.(Placeholder, say that this proves the modularity and reusability and cleanliness of the library)"
-    },
-    {
-      "type": "text",
-      "text": "## Architecture\n\n> **PLACEHOLDER**: UML and design explanation"
-    },
-    {
-      "type": "text",
-      "text": "## Adding it to an application\n\n*The code belongs to Airbus, so these examples are simplified pseudocode.*\n\nA basic chat takes two instructions:\n\n```\nbot = new ChatBot\nanswer = bot.ask(\"What does this system do?\")\n```\n\nTo make it aware of the application, the developer writes code that reads data from the software and converts it to text. The library then adds that text to the request:\n\n```\ncontext = empty\n\nfor each element selected in the application:\n    add its name, type and documentation to context\n\nbot.ask(\"Summarise the selected elements\", context)\n```\n\nTo let it act, the developer writes tools. The name and descriptions tell the LLM when and how to use each one:\n\n```\nTool \"rename element\"\n    description: \"Renames an element of the model\"\n    parameters:\n        id:       \"The element to rename\"\n        new name: \"Its new name\"\n\n    when executed:\n        find the element with this id\n        change its name to the new name\n```"
-    },
-    {
-      "type": "text",
-      "text": "## Keeping a human in the loop\n\nLLMs can hallucinate, and a wrong action could damage an engineering model. The simple solution is to tell the LLM to ask for confirmation first, but nothing guarantees that it will obey, or that it will then do what it announced.\n\nI wanted the approval step to be enforced by the code, not by the prompt. So a tool call never executes anything directly. It creates a **command**: an object that stores the tool's name and the parameters chosen by the LLM.\n\n1. The LLM calls a tool.\n2. The library intercepts the call and saves it as a command.\n3. The LLM receives a response, so it can continue planning its next actions.\n4. The application shows the saved commands to the user.\n5. If the user accepts, the commands are executed. If not, they are discarded.\n\n```\nwhen the LLM calls a tool:\n    command = tool.createCommand(parameters)\n    add command to CommandsExecutor\n    send the tool's response to the LLM\n\nwhen the LLM has finished:\n    show the commands to the user\n\n    if the user accepts:\n        run the \"before\" hook\n        CommandsExecutor executes each command\n        run the \"after\" hook\n    else:\n        discard the commands\n```\n\nThe two hooks let the application run its own code before and after the commands.\n\nSeparating the request from its execution made other things possible too:\n\n- **Extra data:** the application can add its own values to a command before it is saved. The virtual IDs below rely on this.\n- **Editing before approval:** since the parameters are stored, a future version could let the user correct them instead of rejecting the whole action."
-    },
-    {
-      "type": "text",
-      "text": "## Inside Cameo Systems Modeler\n\nThe assistant is a chat panel inside Cameo. Engineers select elements of their model to give it as context, then ask questions about them.\n\nIt has four tools:\n\n| Tool | What it does |\n|---|---|\n| **Create block** | Adds a block with a name and documentation |\n| **Remove element** | Deletes an element |\n| **Set owner** | Moves an element under a new parent |\n| **Change documentation** | Updates an element's description |\n\nFor example, an engineer types:"
+      "src": "agent-library-1.md"
     },
     {
       "type": "image",
@@ -46,7 +30,7 @@
     },
     {
       "type": "text",
-      "text": "The agent works out that it needs two actions, in order: create `Car`, then create `Wheels` inside it. The engineer sees both planned actions and accepts or rejects them. Until then, nothing changes in the model."
+      "src": "agent-library-2.md"
     },
     {
       "type": "image",
@@ -55,15 +39,7 @@
     },
     {
       "type": "text",
-      "text": "Accepted changes can be undone. I used the hook that runs before the commands to save a Cameo transaction, so the engineer can undo the agent's changes like their own.\n\n### Virtual IDs\n\nHuman approval created a new problem. To put `Wheels` inside `Car`, the LLM needs the ID of `Car`. But Cameo only assigns that ID when the element is created, and nothing is created until the user approves.\n\nMy solution was to give each planned element a **virtual ID**:\n\n1. The command that creates `Car` receives the virtual ID `VTL1`, which is returned to the LLM.\n2. The LLM uses `VTL1` as the parent of `Wheels`, as if it were a real ID.\n3. After approval, `Car` is created and Cameo gives it a real ID, such as `#324`.\n4. `VTL1` is replaced by `#324` in the commands that follow, so `Wheels` is created in the right place.\n5. The conversation history is updated too, so the LLM can refer to the new elements later.\n\nThe LLM never needs to know that the first ID was temporary.\n\n> **PLACEHOLDER IMAGE**: virtual ID diagram, redrawn from figure 8"
-    },
-    {
-      "type": "text",
-      "text": "## Translation program\n\nThe second application has no chat at all. Some engineering projects are written in several languages in parallel, and a difference in meaning between two versions can cause serious mistakes. This program checks the translations stored in a Google Sheet and suggests better ones.\n\nIt uses two specialised agents:\n\n1. The **scoring agent** rates each translation.\n2. The program keeps the translations that scored below a chosen threshold.\n3. The **translation agent** suggests a new version for each of them.\n\nFor example, if \"I fly far\" was translated as \"Je vole\" (\"I fly\"), the word \"far\" is lost. The program suggests \"Je vole loin\".\n\nThe files often contain more than 1,000 elements, too many for a single request, so the library splits them into small batches.\n\n### Handling hallucinated fields\n\nFor every answer, the LLM must also name the field to fill in, and it sometimes gives a name that doesn't exist. I designed the program so that an invented field name can't damage the data:\n\n1. The program checks that the field exists before writing anything.\n2. If it doesn't, the program tries to correct a mistake the LLM sometimes makes: languages in the wrong order, such as `en_to_fr` instead of `fr_to_en`.\n3. If the name is still wrong, nothing is written, and the element is sent to the LLM again in a second pass."
-    },
-    {
-      "type": "text",
-      "text": "## Results\n\n- The prototypes showed that LLM agents can be integrated into the team's engineering tools, and helped identify what users need from them.\n- The same library worked for both a supervised assistant and an automated program.\n- I presented the work to the whole team, and a demo video I made was shown at a systems engineering forum."
+      "src": "agent-library-3.md"
     }
   ]
 }

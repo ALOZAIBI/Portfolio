@@ -5,7 +5,7 @@
   "content": [
     {
       "type": "text",
-      "text": "## Projects"
+      "src": "home-1.md"
     },
     {
       "type": "cards",
