@@ -402,6 +402,19 @@ article video {
   margin: 1.5rem 0;
 }
 
+.page-media img {
+  display: block;  /* no gap under the image */
+  margin: 0 auto;  /* centre images narrower than the page */
+}
+
+/* Optional caption under an image */
+.page-media figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
 /* Cards: two per row */
 .page-card-list {
   display: grid;

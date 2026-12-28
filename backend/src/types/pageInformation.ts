@@ -10,6 +10,7 @@ export type ImageItem = {
   type: "image";
   src: string;
   alt: string;
+  caption?: string; // Optional plain text shown under the image
 };
 
 export type VideoItem = {

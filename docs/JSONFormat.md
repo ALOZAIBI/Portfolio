@@ -35,6 +35,7 @@ content:
     image:
         src: STRING
         alt: STRING
+        caption: (optional) STRING, plain text shown under the image
 
     video:
         src: STRING

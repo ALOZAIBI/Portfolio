@@ -14,7 +14,12 @@ const { item } = Astro.props;
 ---
 
 {item.type === "text" && <div class="page-text" set:html={marked.parse(item.text)} />}
-{item.type === "image" && <img class="page-media" src={item.src} alt={item.alt} />}
+{item.type === "image" && (
+  <figure class="page-media">
+    <img src={item.src} alt={item.alt} />
+    {item.caption && <figcaption>{item.caption}</figcaption>}
+  </figure>
+)}
 {item.type === "video" && <video class="page-media" src={item.src} controls />}
 {item.type === "link" && <p><a class="button" href={item.url}>{item.label}</a></p>}
 {item.type === "cards" && <PageCardList category={item.category} />}
