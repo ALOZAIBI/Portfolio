@@ -2,12 +2,61 @@
   "slug": "restick",
   "title": "ReStick",
   "summary": "A roguelike game I designed and developed, from the mechanics and levels to the art and enemy AI.",
+  "thumbnail": {
+    "src": "/media/restick/thumbnail.png",
+    "alt": "A character's clones firing magic at enemies"
+  },
   "context": "Personal",
-  "tags": ["Unity", "Game Development", "Game Design", "Game AI"],
+  "tags": ["Unity", "C#", "Game Development", "Game Design", "Game AI"],
   "content": [
     {
       "type": "text",
       "src": "restick-1.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/restick/gameplay.mp4"
+    },
+    {
+      "type": "text",
+      "src": "restick-2.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/restick/clone-combo.mp4"
+    },
+    {
+      "type": "text",
+      "src": "restick-3.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/restick/item-looks.mp4"
+    },
+    {
+      "type": "text",
+      "src": "restick-4.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/restick/stat-upgrade.mp4"
+    },
+    {
+      "type": "text",
+      "src": "restick-5.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/restick/coin-collection.mp4"
+    },
+    {
+      "type": "text",
+      "src": "restick-6.md"
+    },
+    {
+      "type": "link",
+      "label": "GitHub",
+      "url": "https://github.com/ALOZAIBI/ReStick"
     }
   ]
 }

@@ -407,6 +407,33 @@ article video {
   margin: 0 auto;  /* centre images narrower than the page */
 }
 
+/* Videos: centred, and never taller than the screen (phone recordings are tall) */
+video.page-media {
+  margin-inline: auto;
+  max-height: 80vh;
+}
+
+/* Art showcase: as many animations per row as fit, each with its name under it */
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 2rem 1rem;
+  margin: 1.5rem 0;
+}
+
+.art-grid figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* names of a row line up, whatever the image heights */
+  align-items: center;
+  margin: 0;
+}
+
+.art-grid figcaption {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
 /* Optional caption under an image */
 .page-media figcaption {
   margin-top: 0.5rem;
