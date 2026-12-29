@@ -1,9 +1,13 @@
 {
   "slug": "portfolio",
   "title": "This Portfolio",
-  "summary": "The website you are on, built with a separate frontend and backend.",
+  "summary": "The website you are on, built with a separate frontend and backend, with the assistance of Claude Code.",
+  "thumbnail": {
+    "src": "/media/portfolio/thumbnail.png",
+    "alt": "The Projects page of this website"
+  },
   "context": "Personal",
-  "tags": ["TypeScript", "Astro", "Express", "REST API"],
+  "tags": ["TypeScript", "Astro", "Express", "REST API", "Claude Code"],
   "content": [
     {
       "type": "text",
