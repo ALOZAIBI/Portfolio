@@ -22,6 +22,16 @@
     {
       "type": "text",
       "src": "magix3d-plugins-2.md"
+    },
+    {
+      "type": "link",
+      "label": "GitHub (magix3D)",
+      "url": "https://github.com/ALOZAIBI/magix3dPluginSystem"
+    },
+    {
+      "type": "link",
+      "label": "GitHub (GMSH)",
+      "url": "https://github.com/ALOZAIBI/PluginSystemGMSH"
     }
   ]
 }
