@@ -29,6 +29,7 @@ export type LinkItem = {
 export type CardsItem = {
   type: "cards";
   category: string;
+  limit?: number; // show only the first pages of the category; without it, show them all
 };
 
 // A "discriminated union": the `type` field tells TypeScript which of the shapes

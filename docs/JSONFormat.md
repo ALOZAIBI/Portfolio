@@ -51,6 +51,7 @@ content:
 
     cards: (shows a category's pages as cards; use a category whose pages have webpages, or the links will 404)
         category: STRING
+        limit: (optional) NUMBER, shows only the first pages of the category, in display order. Without it, all are shown
 
 Example:
 

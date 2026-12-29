@@ -1,6 +1,7 @@
 ---
-// What: The home page: a short intro about me, my experience, then the content of the backend's home.json.
-// How: The intro and experience are written directly below. The rest is fetched from GET /pages/home at build
+// What: The home page: a short intro about me, my experience, the content of the backend's home.json, then a
+//       button to all projects.
+// How: The intro, experience and button are written directly below. The rest is fetched from GET /pages/home at build
 //      time and displayed with ContentItem, not PageContent, so the title "Home" isn't shown.
 import type { PageInformation } from "../../../backend/src/types/pageInformation";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -61,4 +62,5 @@ const experiences = [
 		</ul>
 	</section>
 	{page.content.map((item) => <ContentItem item={item} />)}
+	<p id="view-all-projects"><a class="button" href="/projects">View all projects</a></p>
 </BaseLayout>

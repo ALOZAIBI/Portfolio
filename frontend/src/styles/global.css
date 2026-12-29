@@ -447,6 +447,13 @@ video.page-media {
   gap: 1.5rem;
 }
 
+/* Home page: the button centered under the project cards */
+#view-all-projects {
+  max-width: none;          /* paragraphs are limited in width; this one must span the page to center */
+  margin-top: 2rem;
+  text-align: center;
+}
+
 /* The whole card is a link: thumbnail on top, text below */
 .page-card {
   display: flex;

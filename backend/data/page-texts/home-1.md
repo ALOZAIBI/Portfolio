@@ -1,1 +1,1 @@
-## Projects
+## Featured projects

@@ -9,7 +9,8 @@
     },
     {
       "type": "cards",
-      "category": "projects"
+      "category": "projects",
+      "limit": 2
     }
   ]
 }

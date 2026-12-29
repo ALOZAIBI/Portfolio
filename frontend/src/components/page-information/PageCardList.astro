@@ -1,11 +1,11 @@
 ---
-// What: Shows every page of a category as PageCards, in the category's display order.
+// What: Shows the pages of a category as PageCards, in the category's display order: all, or only the first `limit`.
 // How: Fetches GET /pages?category=... at build time and renders one PageCard per page.
 import type { PageSummary } from "../../../../backend/src/types/pageInformation";
 import PageCard from "./PageCard.astro";
 
-type Props = { category: string };
-const { category } = Astro.props;
+type Props = { category: string; limit?: number };
+const { category, limit } = Astro.props;
 
 const response = await fetch(`http://localhost:3000/pages?category=${category}`);
 // Stop the build on a mistyped category instead of publishing a broken page.
@@ -14,5 +14,6 @@ const pages: PageSummary[] = await response.json();
 ---
 
 <div class="page-card-list">
-    {pages.map((page) => <PageCard page={page} category={category} />)}
+    {/* Without a limit, slice(0, undefined) keeps every page */}
+    {pages.slice(0, limit).map((page) => <PageCard page={page} category={category} />)}
 </div>
