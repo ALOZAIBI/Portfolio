@@ -8,23 +8,20 @@ The LLM never needs to know that the first ID was temporary.
 
 ## Translation program
 
-The second application has no chat at all. Some engineering projects are written in several languages in parallel, and a difference in meaning between two versions can cause serious mistakes. This program checks the translations stored in a Google Sheet and suggests better ones.
+The second application has no chat at all. Some engineering projects are written in several languages in parallel, and a difference in meaning between two versions can cause serious mistakes. The program ensures semantic consistency between translations stored in a Google Sheet.
 
 It uses two specialised agents:
 
-1. The **scoring agent** rates each translation.
-2. The program keeps the translations that scored below a chosen threshold.
-3. The **translation agent** suggests a new version for each of them.
+- A **scoring agent** rates each translation.
+- A **translation agent** suggests a new version for each translation with a score below the threshold.
 
-The files often contain more than 1,000 elements, too many for a single request, so the library splits them into small batches.
+The files often contain more than 1,000 elements, too many for a single request, so the library splits them into smaller batches.
 
-### Handling hallucinated fields
+### Handling hallucinations
 
-For every answer, the LLM must also name the field to fill in, and it sometimes gives a name that doesn't exist. I designed the program so that an invented field name can't damage the data:
+No one approves each action here, so the program has to catch the LLM's mistakes itself. The LLM chooses where each score or translation is written, and it sometimes picks a place that doesn't exist.
 
-1. The program checks that the field exists before writing anything.
-2. If it doesn't, the program tries to correct a mistake the LLM sometimes makes: languages in the wrong order, such as `en_to_fr` instead of `fr_to_en`.
-3. If the name is still wrong, nothing is written, and the element is sent to the LLM again in a second pass.
+The program checks every answer before writing it. It fixes simple mistakes automatically. If it can't, it writes nothing and sends the element to the LLM again in a second pass.
 
 ## Results
 

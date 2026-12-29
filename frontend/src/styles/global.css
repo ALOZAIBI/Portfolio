@@ -332,7 +332,6 @@ article li {
 .page-text li {
   max-width: none;          /* cancels the 70ch limit above */
   text-align: justify;
-  hyphens: auto;            /* split long words, so justifying leaves smaller gaps */
 }
 
 /* Phones: lines are too short to justify without big gaps between words */

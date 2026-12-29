@@ -26,10 +26,10 @@ I ported the system from a custom program, to GMSH, then finally to magix3D. The
 
 To add the system to another application, a developer has to:
 
-1. Start the plugin system from the application.
-2. Give plugins access to the application's data, if they need it.
-3. Write facade functions for the features plugins can use.
-4. List those functions in the bridge file to make them available in Rust.
+1. Create a facade: an interface with the application's features that plugins can use.
+2. List the facade's functions in the bridge file to make them available in Rust.
+3. Give plugins access to the application's data, if they need it.
+4. Connect the plugin system to the application's startup.
 
 
 ## Results

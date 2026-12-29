@@ -45,6 +45,8 @@ Commit directly to main it's fine.
 https://github.com/ALOZAIBI/ReStick
 https://github.com/ALOZAIBI/PluginSystemGMSH
 https://github.com/ALOZAIBI/magix3dPluginSystem
+https://github.com/ALOZAIBI/GodotAndProject
+
 ## Astro
 marked for Markdown installed
 For astro stuff read frontend/AGENTS.md

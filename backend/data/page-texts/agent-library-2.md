@@ -5,7 +5,7 @@
 - **Staying in control:** a tool call creates a `Command` instead of running the action. The `CommandsExecutor` stores the commands and only runs them when the application tells it to.
 - **Adding custom steps:** with `CommandExecutionHook`, the application can run its own code before and after the commands.
 
-The most important choice was to separate `Command` from `Tool`. The tool knows how to do an action, and the command records what the LLM asked for. This is what makes it possible to show the actions to the user before anything happens.
+I chose to separate `Command` from `Tool`. The tool knows how to do an action, and the command records what the LLM asked for. This separation is what makes it possible to show the actions to the user before anything happens.
 
 ## Adding it to an application
 
@@ -23,8 +23,8 @@ To make it aware of the application, the developer writes code that reads data f
 ```
 context = empty
 
-for each element selected in the application:
-    add its name, type and documentation to context
+for each element to be exposed to the agent:
+    add the relevant information to be given to the agent (such as name, description, etc.)
 
 bot.ask("Summarise the selected elements", context)
 ```
@@ -49,9 +49,11 @@ LLMs can hallucinate, and a wrong action could damage an engineering model. The 
 
 I wanted the approval step to be enforced by the code, not by the prompt. So a tool call never executes anything directly. It creates a **command**: an object that stores the tool's name and the parameters chosen by the LLM.
 
+A **tool response** acts as a confirmation that the tool call was handled and tells the LLM what it did.
+
 1. The LLM calls a tool.
 2. The library intercepts the call and saves it as a command.
-3. The LLM receives a response, so it can continue planning its next actions.
+3. The LLM receives a tool response, so it can continue planning its next actions.
 4. The application shows the saved commands to the user.
 5. If the user accepts, the commands are executed. If not, they are discarded.
 
@@ -81,9 +83,9 @@ Separating the request from its execution made other things possible too:
 
 ## Inside Cameo Systems Modeler
 
-The assistant is a chat panel inside Cameo. Engineers select elements of their model to give it as context, then ask questions about them.
+The assistant is a chat panel inside Cameo. Engineers select elements of their model to give it as context, then ask questions about them. A model contains many types of elements, and the information useful to the agent isn't the same for each type. So I choose what to send to the agent based on the element's type.
 
-It has four tools which use an element's ID to reference it:
+It has five tools. The first four use IDs to refer to elements of the model, while the last one only needs an ontology (a structured description of concepts and their relationships):
 
 | Tool | What it does |
 |---|---|
@@ -91,5 +93,6 @@ It has four tools which use an element's ID to reference it:
 | **Remove element** | Deletes an element |
 | **Set owner** | Moves an element under a new parent |
 | **Change documentation** | Updates an element's description |
+| **Create model** | Creates a complete model from an ontology, with typed elements and their relationships |
 
 For example, an engineer types:

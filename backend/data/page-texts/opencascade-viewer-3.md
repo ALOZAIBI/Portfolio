@@ -1,10 +1,6 @@
 ## Displaying the geometry
 
-OpenCascade describes shapes with exact mathematical curves and surfaces, but a game engine draws points, lines and triangles. The geometry is therefore converted first:
-
-- **Surfaces** are cut into triangles by OpenCascade.
-- **Curves** are split into 32 straight lines each.
-- **Points** are passed as they are, without the duplicates.
+OpenCascade describes shapes with exact mathematical curves and surfaces, but a game engine draws points, lines and triangles. The geometry is therefore converted first: surfaces are cut into triangles, and curves into short straight lines.
 
 ## Highlighting the selection with shaders
 
