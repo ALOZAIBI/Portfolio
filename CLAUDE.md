@@ -41,6 +41,10 @@ Images/videos go in frontend/public/media/<slug>/ and are referenced as /media/.
 ## Git
 Commit directly to main it's fine.
 
+###Project Repos
+https://github.com/ALOZAIBI/ReStick
+https://github.com/ALOZAIBI/PluginSystemGMSH
+https://github.com/ALOZAIBI/magix3dPluginSystem
 ## Astro
 marked for Markdown installed
 For astro stuff read frontend/AGENTS.md
