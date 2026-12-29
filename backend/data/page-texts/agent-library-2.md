@@ -83,7 +83,7 @@ Separating the request from its execution made other things possible too:
 
 ## Inside Cameo Systems Modeler
 
-The assistant is a chat panel inside Cameo. Engineers select elements of their model to give it as context, then ask questions about them. A model contains many types of elements, and the information useful to the agent isn't the same for each type. So I choose what to send to the agent based on the element's type.
+The assistant is a chat panel inside Cameo. Engineers select elements of their model to give it as context, then ask questions about them. A model contains many types of elements, and the information useful to the agent isn't the same for each type. So I chose what to send to the agent based on the element's type.
 
 It has five tools. The first four use IDs to refer to elements of the model, while the last one only needs an ontology (a structured description of concepts and their relationships):
 
