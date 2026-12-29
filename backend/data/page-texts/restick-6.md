@@ -7,7 +7,6 @@ Since the characters fight on their own, the player chooses how each one behaves
 - **Who to target:** the closest enemy, or the one with the highest or lowest value of a stat, such as health or attack speed. Abilities have their own targets, so a healer can attack the closest enemy while healing the ally with the lowest health.
 - **How to move:** walk to the target, stay near an ally, hold a position or run away.
 
-By default, characters also back away from their target while waiting for their next attack. They find their way around walls with Unity's NavMesh.
 
 ### Generated zones
 

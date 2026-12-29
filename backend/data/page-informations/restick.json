@@ -4,7 +4,7 @@
   "summary": "A roguelike game I designed and developed, from the mechanics and levels to the art and enemy AI.",
   "thumbnail": {
     "src": "/media/restick/thumbnail.png",
-    "alt": "A character's clones firing magic at enemies"
+    "alt": "The game's five characters side by side: Krom, SpikyBoi, Fire Wizard, Archer and Pop"
   },
   "context": "Personal",
   "tags": ["Unity", "C#", "Game Development", "Game Design", "Game AI"],
