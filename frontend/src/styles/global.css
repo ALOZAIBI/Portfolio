@@ -256,16 +256,14 @@ footer a:hover {
   font-size: 1.125rem;
 }
 
-/* Round photo, or the person icon standing in for it */
+/* Round photo */
 .intro-photo {
   box-sizing: border-box;   /* count the border as part of the size */
   width: 16rem;
   height: 16rem;
   flex-shrink: 0;           /* the text must not squeeze it */
-  overflow: hidden;         /* cut the icon to the circle */
   object-fit: cover;        /* crop a non-square photo instead of distorting it */
   background: var(--color-surface);
-  color: var(--color-muted); /* the icon's color */
   border: 1px solid var(--color-border);
   border-radius: 50%;
 }
