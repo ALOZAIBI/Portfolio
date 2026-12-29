@@ -30,4 +30,4 @@ For every answer, the LLM must also name the field to fill in, and it sometimes 
 
 - The prototypes showed that LLM agents can be integrated into the team's engineering tools, and helped identify what users need from them.
 - The same library worked for both a supervised assistant and an automated program.
-- I presented the work to the whole team, and a demo video I made was shown at a systems engineering forum.
+- I made a demo video of the library, which a colleague presented at a systems engineering forum.

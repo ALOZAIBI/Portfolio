@@ -4,7 +4,7 @@ At Airbus Defence and Space, engineers could already chat with an LLM, but only 
 
 During my internship I designed and built a Java library that brings LLM agents into existing software. It is a prototype, made to prove the feasibility, and to collect user needs. It handles the API calls, conversation history, context and tool calls, so developers can focus on what the agent should do in their application.
 
-I then used it in two very different places: an assistant inside Cameo Systems Modeler, a systems engineering tool, and an automated localisation program that checks semantic consistency of a system described in several languages. Both use the same library, with only the application-specific code written separately, which shows that its design is modular and reusable.
+I then used it in two very different places: an assistant inside Cameo Systems Modeler, a systems engineering tool, and an automated localisation program that checks semantic consistency of a system described in several languages. Both use the same library, with only the application-specific code written separately, which shows that its design is modular and reusable. A demo video I made of it was also presented at a systems engineering forum.
 
 ## Architecture
 
