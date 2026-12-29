@@ -2,12 +2,37 @@
   "slug": "opencascade-viewer",
   "title": "3D Viewer with OpenCascade and Godot",
   "summary": "A prototype for viewing and manipulating 3D geometry, made to evaluate alternatives to magix3D's Qt-based solution.",
+  "thumbnail": {
+    "src": "/media/opencascade-viewer/thumbnail.png",
+    "alt": "A 3D block with a round groove in the viewer, with its front face highlighted in yellow"
+  },
   "context": "CEA Internship",
   "tags": ["C#", "C++", "Godot", "OpenCascade", "Shaders"],
   "content": [
     {
       "type": "text",
       "src": "opencascade-viewer-1.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/opencascade-viewer/select-and-view.mp4"
+    },
+    {
+      "type": "text",
+      "src": "opencascade-viewer-2.md"
+    },
+    {
+      "type": "video",
+      "src": "/media/opencascade-viewer/add-geometry.mp4"
+    },
+    {
+      "type": "text",
+      "src": "opencascade-viewer-3.md"
+    },
+    {
+      "type": "link",
+      "label": "GitHub",
+      "url": "https://github.com/ALOZAIBI/GodotAndProject"
     }
   ]
 }

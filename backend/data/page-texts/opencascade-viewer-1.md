@@ -1,32 +1,15 @@
-> **PLACEHOLDER PAGE**: first draft based on my CV, to be completed.
-
 ## Overview
 
-magix3D's visualization is based on Qt. During my internship at CEA, I built a prototype to evaluate an alternative: OpenCascade handles the geometry data, and the Godot game engine displays it.
+magix3D is a meshing software created and used by CEA, and its visualization is based on Qt. During my internship at CEA, I built a prototype to evaluate an alternative: OpenCascade handles the geometry data, and the Godot game engine displays it.
 
-> **PLACEHOLDER**: why CEA was looking for an alternative
+Qt is hard to get into and slow to develop with, which can make development costly. CEA wanted to see if an alternative was doable.
 
-> **PLACEHOLDER IMAGE**: screenshot of the viewer
+I finished my main project, the [plugin system](/projects/magix3d-plugins), earlier than expected, so I was given this one for the last two weeks of my internship. With so little time, I focused on the features rather than on the look of the interface.
 
-## Features
+## Selecting and viewing
 
-- Import meshes
-- Add points, edges, faces and NURBS
-- Choose which of them are visible
-- Highlight elements
+The application imports STEP files, a common format for exchanging 3D models. The user can then:
 
-## Connecting OpenCascade to Godot
-
-OpenCascade is a C++ library, so I interfaced it with C# to be able to use it in Godot.
-
-> **PLACEHOLDER**: how the C++ and C# sides communicate, with a diagram
-
-## Displaying the geometry
-
-The geometry is rendered with 3D meshes, and shaders highlight elements.
-
-> **PLACEHOLDER**: how OpenCascade's shapes become Godot meshes, and how the highlighting works
-
-## Results
-
-> **PLACEHOLDER**: conclusion of the evaluation compared to the Qt-based solution, and what I learned
+- Rotate, pan and zoom the camera.
+- Select points, curves or surfaces, one at a time or several with Ctrl.
+- Show or hide the points, curves, surfaces and triangles separately.
