@@ -7,7 +7,7 @@
     "alt": "Logo of magix3D plugin system"
   },
   "context": "CEA Internship",
-  "tags": ["C++", "Rust", "Plugin Systems", "Interoperability"],
+  "tags": ["C++", "Rust", "Plugin Architecture", "Dynamic Linking", "FFI"],
   "content": [
     {
       "type": "text",

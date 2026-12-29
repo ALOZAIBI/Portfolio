@@ -3,12 +3,7 @@
   "title": "LLM Agent Library",
   "summary": "A Java library for adding LLM agents to existing software, with user approval before any action runs.",
   "context": "Airbus Internship",
-  "tags": [
-    "java",
-    "Agents",
-    "OpenAI API",
-    "Context Injection"
-  ],
+  "tags": ["Java", "LLM Agents", "Tool Calling", "Human-in-the-Loop", "OpenAI API"],
   "thumbnail": {
     "src": "/media/AgentLibrary/Thumbnail.png",
     "alt": "example of llm chat"
