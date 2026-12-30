@@ -12,6 +12,11 @@
     {
       "type": "text",
       "src": "portfolio-1.md"
+    },
+    {
+      "type": "link",
+      "label": "GitHub",
+      "url": "https://github.com/ALOZAIBI/Portfolio"
     }
   ]
 }
