@@ -1,13 +1,18 @@
 ---
 // What: The shared page shell (head, header, footer) every page is wrapped in.
 // How: Pages put their own content where <slot/> is. userName is set here because both the
-//      tab title and BaseHeader need it.
+//      tab title and BaseHeader need it. Each page passes its own title (left out on the home page)
+//      and description, shown in the browser tab, search results and link previews.
 import BaseFooter from "../components/BaseFooter.astro";
 import BaseHeader from "../components/BaseHeader.astro";
 import "@fontsource-variable/inter"; // the font files, served by our own site
 import "../styles/global.css";
 
-const userName = "Ibrahim AL OZAIBI";
+type Props = { title?: string; description: string };
+const { title, description } = Astro.props;
+
+const userName = "Ibrahim Al Ozaibi";
+const fullTitle = title ? `${title} | ${userName}` : `${userName} | Software Engineer`;
 ---
 
 <html lang="en">
@@ -17,7 +22,12 @@ const userName = "Ibrahim AL OZAIBI";
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{userName}</title>
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<!-- og: (Open Graph) tags are what sites like LinkedIn read to preview a shared link -->
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
 		<!-- Apply the saved theme before the page is drawn, so there's no dark→light flash.
 		     is:inline = Astro leaves this script untouched, so it must be plain JS. -->
 		<script is:inline>

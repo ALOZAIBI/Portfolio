@@ -1,7 +1,7 @@
 {
   "slug": "agent-library",
   "title": "LLM Agent Library",
-  "summary": "A Java library for adding LLM agents to existing software, with user approval before any action runs.",
+  "summary": "A reusable Java library for LLM agents, used to build an assistant for systems engineers and an automated translation checker.",
   "context": "Airbus Internship",
   "tags": ["Java", "LLM Agents", "Tool Calling", "Human-in-the-Loop", "OpenAI API"],
   "thumbnail": {

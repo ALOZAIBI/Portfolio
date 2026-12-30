@@ -337,6 +337,7 @@ article li {
 
 /* Phones: lines are too short to justify without big gaps between words */
 @media (max-width: 40rem) {
+  .intro-text,
   .page-text p,
   .page-text li {
     text-align: left;
