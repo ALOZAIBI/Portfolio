@@ -1,6 +1,8 @@
+Users interact with the system through a menu in the terminal, where they can import a plugin or run one already imported.
+
 The system has four main parts:
 
-- **PluginCore** runs the menu and gives plugins simple functions to ask the user for input.
+- **PluginCore** runs this menu and gives plugins simple functions to ask the user for input.
 - **PluginManager** finds, loads and calls the plugins.
 - **Plugins** are compiled separately as shared libraries (`.so` files).
 - **The facade** wraps the host software's API in simple functions, such as `addBox`.
@@ -8,7 +10,7 @@ The system has four main parts:
 Every plugin exposes the same two functions:
 
 - `initializePlugin()` is called once, when the plugin is imported. The plugin uses it to set itself up, for example to subscribe to events.
-- `execute()` is called each time the user runs the plugin.
+- `execute()` is called each time the user runs the plugin from the menu. A plugin with several functions can then ask the user which one to use.
 
 When the user imports a plugin, the manager opens the file and finds these two functions by name, since their names and signatures are agreed upon in advance. It needs to know nothing else about the plugin, so a new one can be added without recompiling the host.
 

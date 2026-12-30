@@ -17,7 +17,7 @@
       "type": "image",
       "src": "/media/magix3d-plugins/uml.png",
       "alt": "UML class diagram of the plugin system in magix3D",
-      "caption": "Simplified diagram of the magix3D implementation"
+      "caption": "Simplified diagram of the magix3D implementation. Users import and run plugins from a terminal menu."
     },
     {
       "type": "text",
