@@ -1,0 +1,67 @@
+# What: Builds the website and publishes it on GitHub Pages, on every push to main.
+# How: The "build" job starts the backend, builds the frontend (which fetches its pages from the backend)
+#      and saves frontend/dist. The "deploy" job then publishes that folder. The backend stops with the build job.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+# What this workflow is allowed to do: read the code and publish to Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write # lets Pages check that the deployment really comes from this workflow
+
+# One deployment at a time, and never interrupt one that is running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v7
+
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # npm ci installs the exact versions from package-lock.json
+      - name: Install backend dependencies
+        run: npm ci
+        working-directory: backend
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+
+      # "&" runs the backend in the background. curl then retries until it answers,
+      # and fails the build if it never does.
+      - name: Start the backend and build the frontend
+        run: |
+          npm start --prefix backend &
+          curl --fail --silent --show-error --output /dev/null \
+            --retry 15 --retry-delay 1 --retry-connrefused \
+            http://localhost:3000/pages/home
+          npm run build --prefix frontend
+
+      - name: Save the built site for the deploy job
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build # only runs if the build succeeded
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

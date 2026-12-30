@@ -32,6 +32,6 @@ if (!response.ok) throw new Error(`Could not load page "${slug}": ${response.sta
 const page: PageInformation = await response.json();
 ---
 
-<BaseLayout title={page.title} description={page.summary}>
+<BaseLayout title={page.title} description={page.summary} image={page.thumbnail?.src}>
 	<PageContent page={page} />
 </BaseLayout>

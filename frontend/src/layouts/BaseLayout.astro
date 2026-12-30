@@ -2,17 +2,21 @@
 // What: The shared page shell (head, header, footer) every page is wrapped in.
 // How: Pages put their own content where <slot/> is. userName is set here because both the
 //      tab title and BaseHeader need it. Each page passes its own title (left out on the home page)
-//      and description, shown in the browser tab, search results and link previews.
+//      and description, shown in the browser tab, search results and link previews, and can pass
+//      an image for the link previews.
 import BaseFooter from "../components/BaseFooter.astro";
 import BaseHeader from "../components/BaseHeader.astro";
 import "@fontsource-variable/inter"; // the font files, served by our own site
 import "../styles/global.css";
 
-type Props = { title?: string; description: string };
-const { title, description } = Astro.props;
+type Props = { title?: string; description: string; image?: string };
+// Without an image, link previews show the picture of the website itself
+const { title, description, image = "/media/portfolio/thumbnail.png" } = Astro.props;
 
 const userName = "Ibrahim Al Ozaibi";
 const fullTitle = title ? `${title} | ${userName}` : `${userName} | Software Engineer`;
+// Link previews need the full URL. Astro.site is set in astro.config.mjs.
+const imageUrl = new URL(image, Astro.site);
 ---
 
 <html lang="en">
@@ -28,6 +32,7 @@ const fullTitle = title ? `${title} | ${userName}` : `${userName} | Software Eng
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
+		<meta property="og:image" content={imageUrl} />
 		<!-- Apply the saved theme before the page is drawn, so there's no dark→light flash.
 		     is:inline = Astro leaves this script untouched, so it must be plain JS. -->
 		<script is:inline>
